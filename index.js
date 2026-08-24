@@ -14,13 +14,33 @@ const authMiddleware = require('./middleware/authMiddleware');
 const contactRoute = require('./routes/contactusRoute');
 const homeRoute = require('./routes/homeRoute');
 const dashRoute = require('./routes/dashRoute');
+const elecompRoute = require('./routes/elecompRoute');
+const faSiteRoute = require('./routes/faSiteRoute');
+const projectReviewRoute = require('./routes/projectReviewRoute');
 
 
 const { ipMiddleware } = require('./middleware/iranair');
 const sql = require('mssql');
 
 const app = express();
-const port = process.env.PORT;
+app.disable('x-powered-by');
+app.use((req, res, next) => {
+    res.set({
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+        'X-Content-Type-Options': 'nosniff',
+        'X-Frame-Options': 'DENY',
+        'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+    });
+    if (req.secure || req.get('x-forwarded-proto') === 'https') {
+        res.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    }
+    next();
+});
+const port = process.env.PORT || 3000;
+
+// The public campaign endpoint is stateless and rate-limited, but trusting the
+// first reverse proxy keeps request IPs useful for abuse controls in production.
+app.set('trust proxy', 1);
 
 app.use(ipMiddleware);
 // Middleware to handle cookies
@@ -52,9 +72,6 @@ app.use(express.json()); // Ensure you can parse JSON requests
 // Iran IP redirect middleware (before all routes)
 // app.use(require('./middleware/iranRedirect'));
 
-const ipLogger = require('./middleware/ip');
-
-app.use(ipLogger);
 
 // Routes
 app.use('/auth', authRoutes);
@@ -64,12 +81,17 @@ app.use('/api', formRoutes);
 app.use('/api', blogsRoutes);
 app.use('/api', contactRoute);
 app.use('/dashboard', dashRoute);
+// Keep this before homeRoute because homeRoute contains the legacy catch-all.
+app.use('/', elecompRoute);
+app.use('/', faSiteRoute);
+app.use('/', projectReviewRoute);
 app.use('/', homeRoute);
 
 // Global Error Handler
 app.use((err, req, res, next) => {
-    console.error(err.stack);
-        res.status(500).send(err.message);
+    console.error('Unhandled application error:', err && (err.code || err.name || 'unknown_error'));
+    if (res.headersSent) return next(err);
+    res.status(500).send('درخواست شما در حال حاضر قابل انجام نیست. لطفاً کمی بعد دوباره تلاش کنید.');
 });
 
 // Start the Application

@@ -7,22 +7,22 @@ const authMiddleware = require('../middleware/authMiddleware');
 // Function to fetch form data
 async function fetchFormData(lang) {
     try {
-        let pool = await sql.connect(dbConfig);
+        const pool = await sql.connect(dbConfig);
+        const request = pool.request();
+        let query = 'SELECT * FROM dbo.WebsiteProjectForm_tbl';
 
-        // Fetch data based on the provided language
-        let query = lang
-            ? `SELECT * FROM dbo.WebsiteProjectForm_tbl WHERE lang = '${lang}'`
-            : `SELECT * FROM dbo.WebsiteProjectForm_tbl`;
+        if (lang) {
+            query += ' WHERE lang = @lang';
+            request.input('lang', sql.NVarChar(2), lang);
+        }
 
-        let result = await pool.request().query(query);
-
-        return result.recordset; // Return the fetched data
+        const result = await request.query(query);
+        return result.recordset;
     } catch (err) {
         console.error('Error fetching form data:', err);
         throw new Error('Error fetching form data');
     }
 }
-
 async function fetchmessages(lang) {
     try {
         let pool = await sql.connect(dbConfig);
@@ -40,6 +40,58 @@ async function fetchmessages(lang) {
 
 
 
+const isChecked = (value) => value === true || value === 1 || value === '1' || value === 'true';
+
+const displayText = (value, fallback = '—') => {
+    if (value === null || value === undefined) return fallback;
+    const text = String(value).trim();
+    return text ? text : fallback;
+};
+
+const formatLaunchDate = (value, locale) => {
+    if (!value) return '—';
+
+    const date = value instanceof Date ? value : new Date(value);
+    if (Number.isNaN(date.getTime())) return displayText(value);
+
+    return new Intl.DateTimeFormat(locale, {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'UTC'
+    }).format(date);
+};
+
+const formatBudget = (value, locale) => {
+    if (value === null || value === undefined || value === '') return '—';
+
+    const numericValue = Number(String(value).replace(/,/g, ''));
+    if (!Number.isFinite(numericValue)) return displayText(value);
+
+    const formatted = new Intl.NumberFormat(locale).format(numericValue);
+    return locale === 'fa-IR' ? formatted + ' تومان' : formatted;
+};
+
+const buildFormResults = (rows, locale) => rows.map((row) => ({
+    ...row,
+    hasWebsite: isChecked(row.HasWebsite),
+    maintenanceRequired: isChecked(row.MaintenanceRequired),
+    launchDateDisplay: formatLaunchDate(row.LaunchDate, locale),
+    budgetDisplay: formatBudget(row.Budget, locale),
+    clientNameDisplay: displayText(row.FullName),
+    businessNameDisplay: displayText(row.BusinessName),
+    industryDisplay: displayText(row.Industry),
+    projectTypeDisplay: displayText(row.ProjectType),
+    emailDisplay: displayText(row.Email),
+    phoneNumberDisplay: displayText(row.PhoneNumber),
+    websiteUrlDisplay: displayText(row.WebsiteURL)
+}));
+
+const buildFormSummary = (rows) => ({
+    total: rows.length,
+    withWebsite: rows.filter((row) => row.hasWebsite).length,
+    needsMaintenance: rows.filter((row) => row.maintenanceRequired).length
+});
 router.get('/', authMiddleware, (req, res) => res.render('dashboard', { title: `Dashboard`, layout: "__dashboard" }));
 
 router.get('/profile', authMiddleware, (req, res) => res.render('profile', { title: `Profile`, layout: "__dashboard" }));
@@ -64,8 +116,13 @@ router.get('/messagesfa', authMiddleware, async (req, res) => {
 
 router.get('/tables', authMiddleware, async (req, res) => {
     try {
-        const formData = await fetchFormData('en');
-        res.render('dashTable', { title: `Tables`, layout: "__dashboard", formData: formData });
+        const formData = buildFormResults(await fetchFormData('en'), 'en-US');
+        res.render('dashTable', {
+            title: 'Form leads',
+            layout: '__dashboard',
+            formData,
+            formSummary: buildFormSummary(formData)
+        });
     } catch (err) {
         res.status(500).send('Error fetching form data');
     }
@@ -73,13 +130,17 @@ router.get('/tables', authMiddleware, async (req, res) => {
 
 router.get('/tablesfa', authMiddleware, async (req, res) => {
     try {
-        const formData = await fetchFormData('fa');
-        res.render('dashTablefa', { title: `جدول ها`, layout: "__rtl", formData: formData });
+        const formData = buildFormResults(await fetchFormData('fa'), 'fa-IR');
+        res.render('dashTablefa', {
+            title: 'درخواست‌های فرم',
+            layout: '__rtl',
+            formData,
+            formSummary: buildFormSummary(formData)
+        });
     } catch (err) {
         res.status(500).send('Error fetching form data');
     }
 });
-
 router.get('/virtual-reality', authMiddleware, (req, res) => res.render('vreality', { title: `Virtual Reality`, layout: false }));
 
 router.get('/billing', authMiddleware, (req, res) => res.render('billing', { title: `Billing`, layout: "__dashboard" }));

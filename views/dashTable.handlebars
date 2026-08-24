@@ -1,300 +1,295 @@
-<div class="row">
-  <div class="col-12">
-    <div class="card mb-4">
-      <div class="card-header pb-0">
-        <h6>Preview Form results</h6>
-      </div>
-      <div class="card-body px-0 pt-0 pb-2">
-        <div class="table-responsive p-0">
-          <table class="table align-items-center mb-0">
-            <thead>
-              <tr>
-                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Full Name</th>
-                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"> Email </th>
-                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"> Phone Number </th>
-                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"> Business Name </th>
-                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"> Industry </th>
-                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"> Has Website </th>
-                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"> Website URL </th>
-                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"> Project Type </th>
-                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"> Website Features </th>
-                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"> Other Features </th>
-                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"> Design Style </th>
-                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"> Design Colors </th>
-                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"> Design Inspirations </th>
-                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"> Target Audience </th>
-                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"> User Actions </th>
-                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"> Preferred Platform </th>
-                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"> External Integrations </th>
-                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"> Maintenance Required </th>
-                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"> Launch Date </th>
-                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"> Budget </th>
-                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"> Milestones </th>
-                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"> Current Website Challenges </th>
-                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"> Specific Requests </th>
-              </tr>
-            </thead>
-             <tbody>
-              {{#each formData}}
-                <tr>
-                  <td>{{this.FullName}}</td>
-                  <td>{{this.Email}}</td>
-                  <td>{{this.PhoneNumber}}</td>
-                  <td>{{this.BusinessName}}</td>
-                  <td>{{this.Industry}}</td>
-                  <td>{{this.HasWebsite}}</td>
-                  <td>{{this.WebsiteURL}}</td>
-                  <td>{{this.ProjectType}}</td>
-                  <td>{{this.WebsiteFeatures}}</td>
-                  <td>{{this.OtherFeatures}}</td>
-                  <td>{{this.DesignStyle}}</td>
-                  <td>{{this.DesignColors}}</td>
-                  <td>{{this.DesignInspirations}}</td>
-                  <td>{{this.TargetAudience}}</td>
-                  <td>{{this.UserActions}}</td>
-                  <td>{{this.PreferredPlatform}}</td>
-                  <td>{{this.ExternalIntegrations}}</td>
-                  <td>{{this.MaintenanceRequired}}</td>
-                  <td>{{this.LaunchDate}}</td>
-                  <td>{{this.Budget}}</td>
-                  <td>{{this.Milestones}}</td>
-                  <td>{{this.CurrentWebsiteChallenges}}</td>
-                  <td>{{this.SpecificRequests}}</td>
-                </tr>
-              {{/each}}
-            </tbody>
-          </table>
+<div class="container-fluid py-4 form-results-page">
+  <div class="row g-3 mb-4">
+    <div class="col-xl-4 col-sm-6">
+      <div class="card form-results-metric h-100">
+        <div class="card-body">
+          <p class="text-sm mb-1 text-secondary">Total submissions</p>
+          <h4 class="mb-0">{{formSummary.total}}</h4>
         </div>
+      </div>
+    </div>
+    <div class="col-xl-4 col-sm-6">
+      <div class="card form-results-metric h-100">
+        <div class="card-body">
+          <p class="text-sm mb-1 text-secondary">Existing websites</p>
+          <h4 class="mb-0">{{formSummary.withWebsite}}</h4>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-4 col-sm-6">
+      <div class="card form-results-metric h-100">
+        <div class="card-body">
+          <p class="text-sm mb-1 text-secondary">Needs maintenance</p>
+          <h4 class="mb-0">{{formSummary.needsMaintenance}}</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card form-results-card">
+    <div class="card-header border-bottom pb-3">
+      <div class="form-results-toolbar">
+        <div>
+          <h6 class="mb-1">Project form submissions</h6>
+          <p class="text-sm text-secondary mb-0">Review client details, project fit, and the complete brief.</p>
+        </div>
+        <div class="form-results-search">
+          <label class="visually-hidden" for="form-results-search">Search submissions</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="fas fa-search" aria-hidden="true"></i></span>
+            <input id="form-results-search" class="form-control" type="search" placeholder="Search client, company, project..." data-form-results-search>
+            <button class="btn btn-outline-secondary mb-0" type="button" data-form-results-clear>Clear</button>
+          </div>
+        </div>
+      </div>
+      <p class="text-xs text-secondary mt-3 mb-0" data-form-results-count>{{formSummary.total}} leads</p>
+    </div>
+
+    <div class="card-body px-0 pt-0 pb-2">
+      <div class="table-responsive">
+        <table class="table align-items-center mb-0 form-results-table">
+          <thead>
+            <tr>
+              <th>Client</th>
+              <th>Project</th>
+              <th>Budget</th>
+              <th>Launch</th>
+              <th>Website</th>
+              <th class="text-end">Brief</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each formData}}
+              <tr data-form-result data-search="{{this.FullName}} {{this.BusinessName}} {{this.Email}} {{this.PhoneNumber}} {{this.Industry}} {{this.ProjectType}} {{this.Budget}}">
+                <td>
+                  <div class="d-flex flex-column">
+                    <span class="text-sm font-weight-bold">{{this.clientNameDisplay}}</span>
+                    <span class="text-xs text-secondary">{{this.businessNameDisplay}}</span>
+                    <a class="text-xs form-results-link" href="mailto:{{this.Email}}">{{this.emailDisplay}}</a>
+                    <span class="text-xs text-secondary">{{this.phoneNumberDisplay}}</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="d-flex flex-column">
+                    <span class="text-sm font-weight-bold">{{this.projectTypeDisplay}}</span>
+                    <span class="text-xs text-secondary">{{this.industryDisplay}}</span>
+                  </div>
+                </td>
+                <td><span class="text-sm font-weight-bold">{{this.budgetDisplay}}</span></td>
+                <td><span class="text-sm">{{this.launchDateDisplay}}</span></td>
+                <td>
+                  {{#if this.hasWebsite}}
+                    <span class="badge bg-gradient-success">Has website</span>
+                  {{else}}
+                    <span class="badge bg-gradient-secondary">New build</span>
+                  {{/if}}
+                </td>
+                <td class="text-end">
+                  <details class="form-results-details">
+                    <summary aria-label="Open project brief">
+                      <span>View</span>
+                      <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </summary>
+                    <dl class="form-results-brief">
+                      <div>
+                        <dt>Website</dt>
+                        <dd>
+                          {{#if this.WebsiteURL}}
+                            <a class="form-results-link" href="{{this.WebsiteURL}}" target="_blank" rel="noopener noreferrer">{{this.websiteUrlDisplay}}</a>
+                          {{else}}
+                            Not provided
+                          {{/if}}
+                        </dd>
+                      </div>
+                      <div><dt>Features</dt><dd>{{this.WebsiteFeatures}}</dd></div>
+                      <div><dt>Other features</dt><dd>{{this.OtherFeatures}}</dd></div>
+                      <div><dt>Design</dt><dd>{{this.DesignStyle}}</dd></div>
+                      <div><dt>Colours</dt><dd>{{this.DesignColors}}</dd></div>
+                      <div><dt>Inspiration</dt><dd>{{this.DesignInspirations}}</dd></div>
+                      <div><dt>Audience</dt><dd>{{this.TargetAudience}}</dd></div>
+                      <div><dt>Primary actions</dt><dd>{{this.UserActions}}</dd></div>
+                      <div><dt>Platform</dt><dd>{{this.PreferredPlatform}}</dd></div>
+                      <div><dt>Integrations</dt><dd>{{this.ExternalIntegrations}}</dd></div>
+                      <div>
+                        <dt>Maintenance</dt>
+                        <dd>{{#if this.maintenanceRequired}}Requested{{else}}Not requested{{/if}}</dd>
+                      </div>
+                      <div><dt>Milestones</dt><dd>{{this.Milestones}}</dd></div>
+                      <div><dt>Challenges</dt><dd>{{this.CurrentWebsiteChallenges}}</dd></div>
+                      <div><dt>Specific request</dt><dd>{{this.SpecificRequests}}</dd></div>
+                    </dl>
+                  </details>
+                </td>
+              </tr>
+            {{else}}
+              <tr>
+                <td colspan="6" class="text-center text-secondary py-5">No form submissions yet.</td>
+              </tr>
+            {{/each}}
+            <tr class="form-results-empty" data-form-results-empty hidden>
+              <td colspan="6" class="text-center text-secondary py-5">No submissions match this search.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </div>
 </div>
 
+<style>
+  .form-results-page .form-results-metric,
+  .form-results-page .form-results-card {
+    border: 1px solid #e8ecf3;
+    box-shadow: none;
+  }
 
+  .form-results-page .form-results-metric h4 {
+    color: #344767;
+  }
 
+  .form-results-toolbar {
+    align-items: flex-start;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+  }
 
-      <div class="row">
-        <div class="col-12">
-          <div class="card mb-4">
-            <div class="card-header pb-0">
-              <h6>Projects table</h6>
-            </div>
-            <div class="card-body px-0 pt-0 pb-2">
-              <div class="table-responsive p-0">
-                <table class="table align-items-center justify-content-center mb-0">
-                  <thead>
-                    <tr>
-                      <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Project</th>
-                      <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Budget</th>
-                      <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Status</th>
-                      <th class="text-uppercase text-secondary text-xxs font-weight-bolder text-center opacity-7 ps-2">Completion</th>
-                      <th></th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <div class="d-flex px-2">
-                          <div>
-                            <img src="../assets/img/small-logos/logo-spotify.svg" class="avatar avatar-sm rounded-circle me-2" alt="spotify">
-                          </div>
-                          <div class="my-auto">
-                            <h6 class="mb-0 text-sm">Spotify</h6>
-                          </div>
-                        </div>
-                      </td>
-                      <td>
-                        <p class="text-sm font-weight-bold mb-0">$2,500</p>
-                      </td>
-                      <td>
-                        <span class="text-xs font-weight-bold">working</span>
-                      </td>
-                      <td class="align-middle text-center">
-                        <div class="d-flex align-items-center justify-content-center">
-                          <span class="me-2 text-xs font-weight-bold">60%</span>
-                          <div>
-                            <div class="progress">
-                              <div class="progress-bar bg-gradient-info" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 60%;"></div>
-                            </div>
-                          </div>
-                        </div>
-                      </td>
-                      <td class="align-middle">
-                        <button class="btn btn-link text-secondary mb-0">
-                          <i class="fa fa-ellipsis-v text-xs" aria-hidden="true"></i>
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <div class="d-flex px-2">
-                          <div>
-                            <img src="../assets/img/small-logos/logo-invision.svg" class="avatar avatar-sm rounded-circle me-2" alt="invision">
-                          </div>
-                          <div class="my-auto">
-                            <h6 class="mb-0 text-sm">Invision</h6>
-                          </div>
-                        </div>
-                      </td>
-                      <td>
-                        <p class="text-sm font-weight-bold mb-0">$5,000</p>
-                      </td>
-                      <td>
-                        <span class="text-xs font-weight-bold">done</span>
-                      </td>
-                      <td class="align-middle text-center">
-                        <div class="d-flex align-items-center justify-content-center">
-                          <span class="me-2 text-xs font-weight-bold">100%</span>
-                          <div>
-                            <div class="progress">
-                              <div class="progress-bar bg-gradient-success" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="width: 100%;"></div>
-                            </div>
-                          </div>
-                        </div>
-                      </td>
-                      <td class="align-middle">
-                        <button class="btn btn-link text-secondary mb-0" aria-haspopup="true" aria-expanded="false">
-                          <i class="fa fa-ellipsis-v text-xs" aria-hidden="true"></i>
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <div class="d-flex px-2">
-                          <div>
-                            <img src="../assets/img/small-logos/logo-jira.svg" class="avatar avatar-sm rounded-circle me-2" alt="jira">
-                          </div>
-                          <div class="my-auto">
-                            <h6 class="mb-0 text-sm">Jira</h6>
-                          </div>
-                        </div>
-                      </td>
-                      <td>
-                        <p class="text-sm font-weight-bold mb-0">$3,400</p>
-                      </td>
-                      <td>
-                        <span class="text-xs font-weight-bold">canceled</span>
-                      </td>
-                      <td class="align-middle text-center">
-                        <div class="d-flex align-items-center justify-content-center">
-                          <span class="me-2 text-xs font-weight-bold">30%</span>
-                          <div>
-                            <div class="progress">
-                              <div class="progress-bar bg-gradient-danger" role="progressbar" aria-valuenow="30" aria-valuemin="0" aria-valuemax="30" style="width: 30%;"></div>
-                            </div>
-                          </div>
-                        </div>
-                      </td>
-                      <td class="align-middle">
-                        <button class="btn btn-link text-secondary mb-0" aria-haspopup="true" aria-expanded="false">
-                          <i class="fa fa-ellipsis-v text-xs" aria-hidden="true"></i>
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <div class="d-flex px-2">
-                          <div>
-                            <img src="../assets/img/small-logos/logo-slack.svg" class="avatar avatar-sm rounded-circle me-2" alt="slack">
-                          </div>
-                          <div class="my-auto">
-                            <h6 class="mb-0 text-sm">Slack</h6>
-                          </div>
-                        </div>
-                      </td>
-                      <td>
-                        <p class="text-sm font-weight-bold mb-0">$1,000</p>
-                      </td>
-                      <td>
-                        <span class="text-xs font-weight-bold">canceled</span>
-                      </td>
-                      <td class="align-middle text-center">
-                        <div class="d-flex align-items-center justify-content-center">
-                          <span class="me-2 text-xs font-weight-bold">0%</span>
-                          <div>
-                            <div class="progress">
-                              <div class="progress-bar bg-gradient-success" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="0" style="width: 0%;"></div>
-                            </div>
-                          </div>
-                        </div>
-                      </td>
-                      <td class="align-middle">
-                        <button class="btn btn-link text-secondary mb-0" aria-haspopup="true" aria-expanded="false">
-                          <i class="fa fa-ellipsis-v text-xs" aria-hidden="true"></i>
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <div class="d-flex px-2">
-                          <div>
-                            <img src="../assets/img/small-logos/logo-webdev.svg" class="avatar avatar-sm rounded-circle me-2" alt="webdev">
-                          </div>
-                          <div class="my-auto">
-                            <h6 class="mb-0 text-sm">Webdev</h6>
-                          </div>
-                        </div>
-                      </td>
-                      <td>
-                        <p class="text-sm font-weight-bold mb-0">$14,000</p>
-                      </td>
-                      <td>
-                        <span class="text-xs font-weight-bold">working</span>
-                      </td>
-                      <td class="align-middle text-center">
-                        <div class="d-flex align-items-center justify-content-center">
-                          <span class="me-2 text-xs font-weight-bold">80%</span>
-                          <div>
-                            <div class="progress">
-                              <div class="progress-bar bg-gradient-info" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="80" style="width: 80%;"></div>
-                            </div>
-                          </div>
-                        </div>
-                      </td>
-                      <td class="align-middle">
-                        <button class="btn btn-link text-secondary mb-0" aria-haspopup="true" aria-expanded="false">
-                          <i class="fa fa-ellipsis-v text-xs" aria-hidden="true"></i>
-                        </button>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <div class="d-flex px-2">
-                          <div>
-                            <img src="../assets/img/small-logos/logo-xd.svg" class="avatar avatar-sm rounded-circle me-2" alt="xd">
-                          </div>
-                          <div class="my-auto">
-                            <h6 class="mb-0 text-sm">Adobe XD</h6>
-                          </div>
-                        </div>
-                      </td>
-                      <td>
-                        <p class="text-sm font-weight-bold mb-0">$2,300</p>
-                      </td>
-                      <td>
-                        <span class="text-xs font-weight-bold">done</span>
-                      </td>
-                      <td class="align-middle text-center">
-                        <div class="d-flex align-items-center justify-content-center">
-                          <span class="me-2 text-xs font-weight-bold">100%</span>
-                          <div>
-                            <div class="progress">
-                              <div class="progress-bar bg-gradient-success" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="width: 100%;"></div>
-                            </div>
-                          </div>
-                        </div>
-                      </td>
-                      <td class="align-middle">
-                        <button class="btn btn-link text-secondary mb-0" aria-haspopup="true" aria-expanded="false">
-                          <i class="fa fa-ellipsis-v text-xs" aria-hidden="true"></i>
-                        </button>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+  .form-results-search {
+    max-width: 430px;
+    width: 100%;
+  }
 
+  .form-results-table th {
+    color: #8392ab;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    padding: 0.9rem 1rem;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .form-results-table td {
+    padding: 1rem;
+    vertical-align: top;
+  }
+
+  .form-results-link {
+    color: #344767;
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-decoration-color: #cfd6e4;
+    text-underline-offset: 2px;
+  }
+
+  .form-results-link:hover {
+    color: #5e72e4;
+  }
+
+  .form-results-details {
+    display: inline-block;
+    max-width: min(36rem, 85vw);
+    text-align: left;
+  }
+
+  .form-results-details summary {
+    align-items: center;
+    color: #5e72e4;
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 0.75rem;
+    font-weight: 700;
+    gap: 0.4rem;
+    list-style: none;
+  }
+
+  .form-results-details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .form-results-details[open] summary i {
+    transform: rotate(180deg);
+  }
+
+  .form-results-details summary i {
+    transition: transform 0.2s ease;
+  }
+
+  .form-results-brief {
+    background: #f8f9fa;
+    border: 1px solid #e8ecf3;
+    border-radius: 6px;
+    display: grid;
+    gap: 0.75rem 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0.75rem 0 0;
+    padding: 1rem;
+    text-align: left;
+  }
+
+  .form-results-brief div {
+    min-width: 0;
+  }
+
+  .form-results-brief dt {
+    color: #8392ab;
+    font-size: 0.68rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+    text-transform: uppercase;
+  }
+
+  .form-results-brief dd {
+    color: #344767;
+    font-size: 0.78rem;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 767px) {
+    .form-results-toolbar {
+      flex-direction: column;
+    }
+
+    .form-results-search {
+      max-width: none;
+    }
+
+    .form-results-brief {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const searchInput = document.querySelector('[data-form-results-search]');
+    if (!searchInput) return;
+
+    const rows = Array.from(document.querySelectorAll('[data-form-result]'));
+    const count = document.querySelector('[data-form-results-count]');
+    const empty = document.querySelector('[data-form-results-empty]');
+    const clearButton = document.querySelector('[data-form-results-clear]');
+
+    const applyFilter = function () {
+      const query = searchInput.value.trim().toLowerCase();
+      let visible = 0;
+
+      rows.forEach(function (row) {
+        const matches = !query || row.dataset.search.toLowerCase().includes(query);
+        row.hidden = !matches;
+        if (matches) visible += 1;
+      });
+
+      if (count) count.textContent = visible + ' of ' + rows.length + ' leads';
+      if (empty) empty.hidden = visible !== 0;
+    };
+
+    searchInput.addEventListener('input', applyFilter);
+    clearButton.addEventListener('click', function () {
+      searchInput.value = '';
+      searchInput.focus();
+      applyFilter();
+    });
+  });
+</script>

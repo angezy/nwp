@@ -1,65 +1,120 @@
-require('dotenv').config(); 
-const axios = require('axios');
+require('dotenv').config();
 
-// تنظیمات اولیه SendPulse
-const sendPulseConfig = {
-  apiUrl: 'https://api.sendpulse.com',
-  clientId: process.env.api_id, 
-  clientSecret: process.env.api_secret 
+const apiBaseUrl = (process.env.SENDPULSE_API_BASE_URL || 'https://api.sendpulse.com').replace(/\/$/, '');
+let accessToken;
+let accessTokenExpiresAt = 0;
+
+const isEnabled = () => process.env.SENDPULSE_ENABLED === 'true';
+
+const isPlaceholder = (value) => !value || value.startsWith('replace-with-');
+
+const getErrorMessage = (data) => {
+  if (typeof data === 'string') return data;
+  return data?.error_description || data?.message || data?.error || 'SendPulse API request failed.';
 };
 
-let accessToken = null;
+const parseResponse = async (response) => {
+  const body = await response.text();
+  let data;
 
-/**
- * گرفتن توکن دسترسی
- * @returns {Promise<string>} - توکن دسترسی
- */
-const getAccessToken = async () => {
   try {
-    if (!accessToken) {
-      const response = await axios.post(`${sendPulseConfig.apiUrl}/oauth/access_token`, {
-        grant_type: 'client_credentials',
-        client_id: sendPulseConfig.clientId,
-        client_secret: sendPulseConfig.clientSecret
-      });
-      accessToken = response.data.access_token;
-    }
-    return accessToken;
-  } catch (error) {
-    console.error('Error fetching access token:', error.response?.data || error.message);
-    throw new Error('Failed to get access token.');
+    data = body ? JSON.parse(body) : {};
+  } catch {
+    data = body;
   }
+
+  if (!response.ok) {
+    throw new Error(`SendPulse API error (${response.status}): ${getErrorMessage(data)}`);
+  }
+
+  return data;
 };
 
-const sendEmail = async (recipients, subject, text, html) => {
-    try {
-      const token = await getAccessToken();
-      const toRecipients = recipients.map(({ email, name }) => ({ email, name }));
+const getAccessToken = async () => {
+  if (accessToken && Date.now() < accessTokenExpiresAt) {
+    return accessToken;
+  }
 
+  if (isPlaceholder(process.env.SENDPULSE_CLIENT_ID)
+    || isPlaceholder(process.env.SENDPULSE_CLIENT_SECRET)) {
+    throw new Error(
+      'SendPulse API credentials are missing. Set SENDPULSE_CLIENT_ID and SENDPULSE_CLIENT_SECRET in .env.'
+    );
+  }
 
-      const response = await axios.post(
-        `${sendPulseConfig.apiUrl}/smtp/emails`,
-        {
-          email: {
-            from: {
-              name: 'Nick Web Project Admin',
-              email: process.env.sender // Sender email address
-            },
-            to: toRecipients, 
-            subject,          // Subject
-            text,             // Plain text
-            html              // HTML content
-          }
-        },
-        {
-          headers: { Authorization: `Bearer ${token}` }
-        }
-      );
-      console.log('Email sent successfully:', response.data);
-    } catch (error) {
-      console.error('Error sending email:', error.response?.data || error.message);
-      throw new Error('Failed to send email.');
-    }
+  const response = await fetch(`${apiBaseUrl}/oauth/access_token`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      grant_type: 'client_credentials',
+      client_id: process.env.SENDPULSE_CLIENT_ID,
+      client_secret: process.env.SENDPULSE_CLIENT_SECRET,
+    }),
+  });
+  const data = await parseResponse(response);
+
+  accessToken = data.access_token;
+  const expiresInSeconds = Number(data.expires_in) || 3600;
+  accessTokenExpiresAt = Date.now() + Math.max(expiresInSeconds - 60, 60) * 1000;
+
+  return accessToken;
+};
+
+const formatRecipients = (recipients = []) => recipients
+  .filter((recipient) => recipient && recipient.email)
+  .map(({ email, name }) => ({ email, name }));
+
+const sendEmail = async (recipients, subject, text, html, options = {}) => {
+  if (!isEnabled()) {
+    console.log('SendPulse email sending is disabled.');
+    return { skipped: true };
+  }
+
+  const token = await getAccessToken();
+  const isAdminNotification = options.isAdminNotification === true;
+  const fromEmail = isAdminNotification
+    ? process.env.SENDPULSE_ADMIN_FROM_EMAIL
+    : process.env.SENDPULSE_FROM_EMAIL;
+  const fromName = isAdminNotification
+    ? process.env.SENDPULSE_ADMIN_FROM_NAME
+    : process.env.SENDPULSE_FROM_NAME;
+
+  if (isPlaceholder(fromEmail) || isPlaceholder(fromName)) {
+    throw new Error('SendPulse sender settings are missing in .env.');
+  }
+
+  const email = {
+    html: Buffer.from(html || '', 'utf8').toString('base64'),
+    text: text || '',
+    subject,
+    from: { email: fromEmail, name: fromName },
+    to: formatRecipients(recipients),
   };
-  
-  module.exports = sendEmail;
+
+  if (options.replyTo) {
+    email.reply_to = {
+      email: options.replyTo,
+      name: options.replyToName || '',
+    };
+  }
+
+  const cc = formatRecipients(options.cc);
+  if (cc.length > 0) {
+    email.cc = cc;
+  }
+
+  const response = await fetch(`${apiBaseUrl}/smtp/emails`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ email }),
+  });
+  const data = await parseResponse(response);
+
+  console.log('Email sent successfully through SendPulse.');
+  return data;
+};
+
+module.exports = sendEmail;

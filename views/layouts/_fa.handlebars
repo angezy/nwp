@@ -1,12 +1,33 @@
 <!DOCTYPE html>
-<html lang="fa">
+<html lang="fa-IR" dir="rtl">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="Start your development with Nicks Web projects.">
-  <meta name="author" content="Nick">
+  <meta name="description" content="{{#if metaDescription}}{{metaDescription}}{{else}}نیک وب پروژه؛ طراحی سایت و توسعه وب برای کسب‌وکارهای فارسی‌زبان.{{/if}}">
+  <meta name="author" content="نیک وب پروژه">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta name="theme-color" content="#7645d8">
+  <link rel="canonical" href="{{#if canonicalUrl}}{{canonicalUrl}}{{else}}https://nickswebprojects.site/fa{{/if}}">
+  <link rel="alternate" hreflang="fa-IR" href="{{#if canonicalUrl}}{{canonicalUrl}}{{else}}https://nickswebprojects.site/fa{{/if}}">
+  <link rel="alternate" hreflang="en" href="{{#if alternateUrl}}{{alternateUrl}}{{else}}https://nickswebprojects.site/{{/if}}">
+  <link rel="alternate" hreflang="x-default" href="{{#if alternateUrl}}{{alternateUrl}}{{else}}https://nickswebprojects.site/{{/if}}">
+
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="نیک وب پروژه">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{#if metaDescription}}{{metaDescription}}{{else}}نیک وب پروژه؛ طراحی سایت و توسعه وب برای کسب‌وکارهای فارسی‌زبان.{{/if}}">
+  <meta property="og:url" content="{{#if canonicalUrl}}{{canonicalUrl}}{{else}}https://nickswebprojects.site/fa{{/if}}">
+  <meta property="og:image" content="{{#if ogImage}}{{ogImage}}{{else}}https://nickswebprojects.site/public/imgs/header.jpg{{/if}}">
+  <meta property="og:image:alt" content="نیک وب پروژه؛ طراحی و توسعه وب‌سایت">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{title}}">
+  <meta name="twitter:description" content="{{#if metaDescription}}{{metaDescription}}{{else}}نیک وب پروژه؛ طراحی سایت و توسعه وب برای کسب‌وکارهای فارسی‌زبان.{{/if}}">
+  <meta name="twitter:image" content="{{#if ogImage}}{{ogImage}}{{else}}https://nickswebprojects.site/public/imgs/header.jpg{{/if}}">
   <title>{{title}}</title>
+  {{#if schemaJsonLd}}<script type="application/ld+json">{{{schemaJsonLd}}}</script>{{/if}}
   <!-- font icons -->
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=keyboard_arrow_down" />

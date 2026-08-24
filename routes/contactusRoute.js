@@ -3,14 +3,9 @@ const sql = require('mssql');
 const validator = require('validator');
 const contactValid = require('../middleware/contactvalid');
 require('dotenv').config();
-const { MailerSend, EmailParams, Sender, Recipient } = require("mailersend");
+const sendEmail = require('../models/mailer');
 
 const router = express.Router();
-
-// Initialize MailerSend
-const mailerSend = new MailerSend({
-    apiKey: process.env.MAILERSEND_API_KEY,
-});
 
 router.post('/contact', contactValid, async (req, res) => {
     const dbConfig = req.app.get('dbConfig');
@@ -56,22 +51,21 @@ router.post('/contact', contactValid, async (req, res) => {
             ? `شما یک پیام جدید از ${sanitizedFormData.FullName} (${sanitizedFormData.Email}) دریافت کرده‌اید:\n\n${sanitizedFormData.content}`
             : `You have received a new message from ${sanitizedFormData.FullName} (${sanitizedFormData.Email}):\n\n${sanitizedFormData.content}`;
 
-        // Send email with dynamic recipient
-        const sentFrom = new Sender("info@nickswebprojects.site", "Your Website");
-
-        const recipients = [new Recipient(process.env.RECIPIENT_EMAIL2, "Notification")];
-
-        const cc = [new Recipient(process.env.RECIPIENT_EMAIL1, "Notification")];
-        const emailParams = new EmailParams()
-            .setFrom(sentFrom)
-            .setTo(recipients)
-            .setCc(cc)
-            .setSubject(subject)
-            .setHtml(htmlMessage)
-            .setText(textMessage);
-
-        // Send the email
-        await mailerSend.email.send(emailParams);
+        // Send email through the SendPulse API.
+        await sendEmail(
+            [{
+                email: process.env.SUPPORT_ADMIN_EMAIL,
+                name: process.env.SUPPORT_ADMIN_NAME,
+            }],
+            subject,
+            textMessage,
+            htmlMessage,
+            {
+                replyTo: sanitizedFormData.Email,
+                replyToName: sanitizedFormData.FullName,
+                isAdminNotification: true,
+            }
+        );
         console.log('Email sent successfully');
 
         const successMessage = encodeURIComponent("Comment submitted successfully!");
