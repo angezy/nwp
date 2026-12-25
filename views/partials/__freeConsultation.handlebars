@@ -1,0 +1,36 @@
+<section class="nwp-consultation-section" id="free-consultation" aria-labelledby="free-consultation-title">
+  <div class="nwp-shell nwp-consultation-grid">
+    <div class="nwp-consultation-intro">
+      <p class="nwp-eyebrow"><span></span> یک قدم ساده برای شروع</p>
+      <h2 id="free-consultation-title">قبل از هر تصمیمی، <em>رایگان مشورت کنید.</em></h2>
+      <p class="nwp-consultation-lead">موضوع اصلی‌تان را انتخاب کنید. فقط نام و شماره موبایل را بگذارید تا برای یک گفت‌وگوی کوتاه و کاربردی با شما تماس بگیریم.</p>
+      <div class="nwp-consultation-promises" aria-label="مزایای مشاوره رایگان">
+        <div><span>✓</span><p><strong>بدون تعهد</strong><small>اول مسئله را می‌فهمیم، بعد راهکار را بررسی می‌کنیم.</small></p></div>
+        <div><span>۱</span><p><strong>شروع در یک دقیقه</strong><small>فرم کوتاه است و اطلاعات اضافی نمی‌خواهد.</small></p></div>
+      </div>
+    </div>
+
+    <div class="nwp-consultation-card">
+      <div class="nwp-consultation-card__head"><div><p class="nwp-form-kicker">فرم مشاوره</p><h2>برای چه موضوعی تماس بگیریم؟</h2></div><span class="nwp-consultation-time">رایگان</span></div>
+      <p class="nwp-consultation-hint">یک کارت را انتخاب کنید تا فرم تماس باز شود.</p>
+      <div class="nwp-consultation-options" role="radiogroup" aria-label="انتخاب موضوع مشاوره">
+        <button type="button" class="nwp-consultation-option nwp-consultation-option--featured" data-service-card data-service="consultation" data-service-label="مشاوره رایگان" aria-pressed="false"><span class="nwp-consultation-option__icon" aria-hidden="true">✦</span><span class="nwp-consultation-option__copy"><strong>مشاوره رایگان</strong><small>نمی‌دانید از کجا شروع کنید؟</small></span><span class="nwp-consultation-option__arrow" aria-hidden="true">←</span></button>
+        <button type="button" class="nwp-consultation-option" data-service-card data-service="website" data-service-label="طراحی سایت و فروشگاه" aria-pressed="false"><span class="nwp-consultation-option__icon" aria-hidden="true">⌁</span><span class="nwp-consultation-option__copy"><strong>طراحی سایت و فروشگاه</strong><small>ساخت تجربه‌ای حرفه‌ای و قابل رشد</small></span><span class="nwp-consultation-option__arrow" aria-hidden="true">←</span></button>
+        <button type="button" class="nwp-consultation-option" data-service-card data-service="crm" data-service-label="CRM و اتوماسیون" aria-pressed="false"><span class="nwp-consultation-option__icon" aria-hidden="true">◎</span><span class="nwp-consultation-option__copy"><strong>CRM و اتوماسیون</strong><small>نظم دادن به فروش و کارهای تکراری</small></span><span class="nwp-consultation-option__arrow" aria-hidden="true">←</span></button>
+        <button type="button" class="nwp-consultation-option" data-service-card data-service="custom_software" data-service-label="نرم‌افزار اختصاصی" aria-pressed="false"><span class="nwp-consultation-option__icon" aria-hidden="true">⌘</span><span class="nwp-consultation-option__copy"><strong>نرم‌افزار اختصاصی</strong><small>راهکاری دقیق برای فرآیندهای خاص شما</small></span><span class="nwp-consultation-option__arrow" aria-hidden="true">←</span></button>
+      </div>
+
+      <div class="nwp-consultation-selected" data-selected-service hidden><span class="nwp-consultation-selected__dot" aria-hidden="true"></span><span>انتخاب شما: <strong data-selected-service-label></strong></span></div>
+
+      <form id="consultation-lead-form" class="nwp-consultation-form" novalidate hidden>
+        <div class="nwp-form-status" id="consultation-form-status" role="alert" aria-live="polite" hidden></div>
+        <div class="nwp-consultation-fields"><label for="consultation-name">نام و نام خانوادگی <span>*</span><input id="consultation-name" name="fullName" type="text" autocomplete="name" maxlength="150" minlength="2" required placeholder="مثلاً سارا احمدی"><small class="nwp-consultation-error" data-error-for="fullName"></small></label><label for="consultation-mobile">شماره موبایل <span>*</span><input id="consultation-mobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" minlength="7" required placeholder="مثلاً ۰۹۱۲۱۲۳۴۵۶۷"><small class="nwp-consultation-error" data-error-for="mobile"></small></label></div>
+        <input type="hidden" name="services"><input type="hidden" name="projectStage" value="idea"><input type="hidden" name="formStartedAt" id="consultation-form-started-at"><input type="hidden" name="utmSource"><input type="hidden" name="utmMedium"><input type="hidden" name="utmCampaign"><input type="hidden" name="utmContent"><input class="nwp-honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="nwp-button nwp-button--primary nwp-consultation-submit" id="consultation-submit"><span data-consultation-submit-label>دریافت مشاوره رایگان</span><span class="nwp-consultation-spinner" data-consultation-spinner aria-hidden="true" hidden></span></button>
+        <p class="nwp-consultation-privacy">اطلاعات شما فقط برای هماهنگی همین درخواست استفاده می‌شود.</p>
+      </form>
+
+      <div class="nwp-consultation-success" data-consultation-success tabindex="-1" hidden><span class="nwp-consultation-success__mark" aria-hidden="true">✓</span><p class="nwp-form-kicker">درخواست ثبت شد</p><h3>به‌زودی با شما تماس می‌گیریم.</h3><p>درخواست مشاوره شما دریافت شد و تیم نیک وب پروژه برای هماهنگی گفت‌وگوی اولیه با شما در تماس خواهد بود.</p><a class="nwp-button nwp-button--primary" href="/fa">بازگشت به صفحه اصلی</a></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,40 @@
+﻿<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{metaDescription}}">
+  <meta name="author" content="Nick Web Project">
+  <meta name="robots" content="{{#if robots}}{{robots}}{{else}}index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1{{/if}}">
+  <meta name="theme-color" content="#e4572e">
+  <link rel="canonical" href="{{canonicalUrl}}">
+  <link rel="alternate" hreflang="en" href="{{canonicalUrl}}">
+  {{#if alternateUrl}}<link rel="alternate" hreflang="fa-IR" href="{{alternateUrl}}">{{/if}}
+  <link rel="alternate" hreflang="x-default" href="{{canonicalUrl}}">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fa_IR">
+  <meta property="og:type" content="{{#if ogType}}{{ogType}}{{else}}website{{/if}}">
+  <meta property="og:site_name" content="Nick Web Project">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{metaDescription}}">
+  <meta property="og:url" content="{{canonicalUrl}}">
+  <meta property="og:image" content="{{ogImage}}">
+  <meta property="og:image:alt" content="Nick Web Project web and software development">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{title}}">
+  <meta name="twitter:description" content="{{metaDescription}}">
+  <meta name="twitter:image" content="{{ogImage}}">
+  <title>{{title}}</title>
+  {{#if schemaJsonLd}}<script type="application/ld+json">{{{schemaJsonLd}}}</script>{{/if}}
+  <link rel="stylesheet" href="/public/css/nwp-fa.css?v=7">
+  <link rel="stylesheet" href="/public/css/site-logo.css">
+  <link rel="stylesheet" href="/public/css/consultation-cards.css?v=4">
+  <link rel="stylesheet" href="/public/css/nwp-en.css">
+</head>
+<body>
+  <a class="nwp-skip-link" href="#main-content">Skip to main content</a>
+  {{{body}}}
+  <script src="/public/js/nwp-fa.js?v=6" defer></script>
+  <script src="/public/js/consultation-cards.js?v=3" defer></script>
+</body>
+</html>

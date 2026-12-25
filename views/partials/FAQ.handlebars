@@ -1,81 +1,19 @@
-<section class="container text-center">
-  <h6 class="section-title">Frequently Asked Questions</h6>
+<section class="container text-center" id="faq" aria-labelledby="faq-title">
+  <p class="section-subtitle">Need a clear starting point?</p>
+  <h2 class="section-title" id="faq-title">Frequently Asked Questions</h2>
 
 <div class="accordion">
-    <!-- FAQ Item 1 -->
+    {{#each faqItems}}
     <div class="accordion-item">
-        <button class="accordion-header" onclick="toggleAccordion(this)">
-            Do I need specific knowledge to set up an online business with a website?
-            <span class="material-symbols-outlined icon">keyboard_arrow_down</span>
+        <button type="button" class="accordion-header" onclick="toggleAccordion(this)" aria-expanded="false" aria-controls="faq-answer-{{@index}}">
+            {{question}}
+            <span class="material-symbols-outlined icon" aria-hidden="true">keyboard_arrow_down</span>
         </button>
-        <div class="accordion-body">
-            Generally, you need a basic understanding of website structure and management to set up and run a website.
-            <br> That's why you'll receive a training video alongside your website.
-            <br> This will make managing and controlling your site easy and enjoyable.
+        <div class="accordion-body" id="faq-answer-{{@index}}" role="region">
+            {{answer}}
         </div>
     </div>
-
-    <!-- FAQ Item 2 -->
-    <div class="accordion-item">
-        <button class="accordion-header" onclick="toggleAccordion(this)">
-            What costs are involved in designing and maintaining a website?
-            <span class="material-symbols-outlined icon">keyboard_arrow_down</span>
-        </button>
-        <div class="accordion-body">
-            Website design and maintenance costs are divided into two categories:
-            <br><b>1. Fixed costs:</b> Including hosting, domain, and website design.
-            <br><b>2. Variable costs:</b> Including advertising, SEO, and other digital marketing services.
-            <br> At Nick Web Project, we help you anticipate and manage all these costs.
-        </div>
-    </div>
-
-    <!-- FAQ Item 3 -->
-    <div class="accordion-item">
-        <button class="accordion-header" onclick="toggleAccordion(this)">
-            Can I make changes to my website after it's designed?
-            <span class="material-symbols-outlined icon">keyboard_arrow_down</span>
-        </button>
-        <div class="accordion-body">
-            Yes, you can make your desired changes after the website is set up.
-            <br> We provide tools that allow you to edit many aspects of your site without the need for coding.
-        </div>
-    </div>
-
-    <!-- FAQ Item 4 -->
-    <div class="accordion-item">
-        <button class="accordion-header" onclick="toggleAccordion(this)">
-            Is the website you design optimized for mobile devices?
-            <span class="material-symbols-outlined icon">keyboard_arrow_down</span>
-        </button>
-        <div class="accordion-body">
-            Yes, all the websites we design are fully responsive.
-            <br> Users can easily access your site from a mobile phone, tablet, or any other device.
-        </div>
-    </div>
-
-    <!-- FAQ Item 5 -->
-    <div class="accordion-item">
-        <button class="accordion-header" onclick="toggleAccordion(this)">
-            Is there support available after the website is launched?
-            <span class="material-symbols-outlined icon">keyboard_arrow_down</span>
-        </button>
-        <div class="accordion-body">
-            Yes, we offer full support after your website is launched.
-            <br> Whenever you have a question or encounter an issue, our support team will be ready to assist you.
-        </div>
-    </div>
-
-    <!-- FAQ Item 6 -->
-    <div class="accordion-item">
-        <button class="accordion-header" onclick="toggleAccordion(this)">
-            Can I use digital marketing tools to increase website traffic?
-            <span class="material-symbols-outlined icon">keyboard_arrow_down</span>
-        </button>
-        <div class="accordion-body">
-            Yes, tools like online advertising, SEO, and social media marketing can help grow your website traffic.
-            <br> We can assist you in creating effective strategies for your business.
-        </div>
-    </div>
+    {{/each}}
 </div>
 
 </section>
@@ -90,11 +28,14 @@
     // Close all open accordions
     document.querySelectorAll('.accordion-item.open').forEach((openItem) => {
       openItem.classList.remove('open');
+      const openButton = openItem.querySelector('.accordion-header');
+      if (openButton) openButton.setAttribute('aria-expanded', 'false');
     });
 
     // Smooth toggle of the clicked accordion
     if (!isOpen) {
       item.classList.add('open');
+      button.setAttribute('aria-expanded', 'true');
     }
   }
 

@@ -1,0 +1,25 @@
+{{> __navbaren2026}}
+
+<main id="main-content">
+  <section class="nwp-page-hero"><div class="nwp-shell"><p class="nwp-eyebrow"><span></span> Let's work together</p><h1>Starting a new project or outgrowing your current system?</h1><p>Tell us about your challenge. We will explore the right technical approach for websites, CRM, automation, APIs, custom software or existing systems.</p><a class="nwp-button nwp-button--primary" href="/project-review">Start a free consultation <span aria-hidden="true">→</span></a></div></section>
+  <section class="nwp-section nwp-shell nwp-detail-grid"><article class="nwp-detail-lead"><p class="nwp-eyebrow"><span></span> What information helps?</p><h2>Start with your business challenge.</h2><p>Describe your current situation, users, goals, existing systems, timing and key limitations. We can help identify the technical approach.</p></article><aside class="nwp-detail-aside"><h2>For the first conversation</h2><ul><li>Project type or primary challenge</li><li>Existing website or system, if available</li><li>Goals and expected outcomes</li><li>Timeline and decision priorities</li></ul></aside></section>
+  <section class="nwp-section nwp-section--muted"><div class="nwp-shell nwp-quality-grid"><article><h2>New project</h2><p>We start with your idea, business model and key workflows to define an MVP or product.</p></article><article><h2>Existing system</h2><p>We assess performance, security, user experience and scalability.</p></article><article><h2>Manual workflows</h2><p>We identify repetitive, error-prone tasks and prioritize automation or integration.</p></article></div></section>
+  <section class="nwp-section nwp-contact-section" id="send-message"><div class="nwp-shell nwp-contact-grid">
+    <div class="nwp-contact-intro"><p class="nwp-eyebrow"><span></span> Get in touch</p><h2>Send us a message.</h2><p>For general questions, share your contact details and a short message.</p></div>
+    <div class="nwp-contact-card">
+      <div class="nwp-contact-card__head"><h2>Contact us</h2></div>
+      {{#if contactSuccess}}<p class="nwp-contact-status" data-state="success" role="status">Your message was received. Thank you.</p>{{/if}}
+      {{#if contactError}}<p class="nwp-contact-status" role="alert">Your message could not be sent. Please check your details and try again.</p>{{/if}}
+      <form class="nwp-contact-form" action="/api/contact" method="post">
+        <input type="hidden" name="lang" value="en">
+        <label class="nwp-field-label">Full name<input name="FullName" autocomplete="name" required></label>
+        <label class="nwp-field-label">Email<input name="Email" type="email" autocomplete="email" required></label>
+        <label class="nwp-field-label">Message<textarea name="content" rows="5" maxlength="5000" required></textarea></label>
+        <button class="nwp-button nwp-button--primary" type="submit">Send message</button>
+      </form>
+    </div>
+  </div></section>
+  <section class="nwp-final-cta"><div class="nwp-shell"><div><p class="nwp-eyebrow nwp-eyebrow--light"><span></span> Next step</p><h2>Tell us about your challenge in the free consultation form.</h2><p>A few answers help us prepare for a focused conversation.</p></div><a class="nwp-button nwp-button--light" href="/project-review">Request a free consultation <span aria-hidden="true">→</span></a></div></section>
+</main>
+
+{{> __footeren2026}}

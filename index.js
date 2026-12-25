@@ -16,7 +16,9 @@ const homeRoute = require('./routes/homeRoute');
 const dashRoute = require('./routes/dashRoute');
 const elecompRoute = require('./routes/elecompRoute');
 const faSiteRoute = require('./routes/faSiteRoute');
+const enSiteRoute = require('./routes/enSiteRoute');
 const projectReviewRoute = require('./routes/projectReviewRoute');
+const csrf = require('./middleware/csrf');
 
 
 const { ipMiddleware } = require('./middleware/iranair');
@@ -36,7 +38,7 @@ app.use((req, res, next) => {
     }
     next();
 });
-const port = process.env.PORT || 3000;
+const port = process.env.PORT || 3002;
 
 // The public campaign endpoint is stateless and rate-limited, but trusting the
 // first reverse proxy keeps request IPs useful for abuse controls in production.
@@ -47,8 +49,9 @@ app.use(ipMiddleware);
 app.use(cookieParser());
 
 // Middleware to parse JSON and URL-encoded requests
-app.use(bodyParser.urlencoded({ extended: true }));
-app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: true, limit: '50kb' }));
+app.use(bodyParser.json({ limit: '100kb' }));
+app.use(csrf);
 
 // Make the database configuration accessible to routes
 app.set('dbConfig', dbConfig);
@@ -67,8 +70,6 @@ app.use('/public', express.static(path.join(__dirname, 'public')));
 app.use('/assets', express.static(path.join(__dirname, 'assets')));
 
 
-app.use(express.json()); // Ensure you can parse JSON requests
-
 // Iran IP redirect middleware (before all routes)
 // app.use(require('./middleware/iranRedirect'));
 
@@ -84,6 +85,7 @@ app.use('/dashboard', dashRoute);
 // Keep this before homeRoute because homeRoute contains the legacy catch-all.
 app.use('/', elecompRoute);
 app.use('/', faSiteRoute);
+app.use('/', enSiteRoute);
 app.use('/', projectReviewRoute);
 app.use('/', homeRoute);
 

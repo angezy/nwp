@@ -3,13 +3,13 @@ const sql = require('mssql');
 const validator = require('validator');
 const contactValid = require('../middleware/contactvalid');
 require('dotenv').config();
-const sendEmail = require('../models/mailer');
+const { sendEmail, getConfiguredRecipients } = require('../models/mailer');
 
 const router = express.Router();
 
 router.post('/contact', contactValid, async (req, res) => {
     const dbConfig = req.app.get('dbConfig');
-    const referrer = req.get('referer');
+    const referrer = req.body.lang === 'fa' ? '/fa/contact' : '/contact';
     const formData = req.body;
 
     try {
@@ -53,17 +53,13 @@ router.post('/contact', contactValid, async (req, res) => {
 
         // Send email through the SendPulse API.
         await sendEmail(
-            [{
-                email: process.env.SUPPORT_ADMIN_EMAIL,
-                name: process.env.SUPPORT_ADMIN_NAME,
-            }],
+            getConfiguredRecipients(),
             subject,
             textMessage,
             htmlMessage,
             {
                 replyTo: sanitizedFormData.Email,
                 replyToName: sanitizedFormData.FullName,
-                isAdminNotification: true,
             }
         );
         console.log('Email sent successfully');

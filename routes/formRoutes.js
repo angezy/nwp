@@ -5,7 +5,7 @@ const validator = require('validator');
 const validateAndSanitize = require('../middleware/validateAndSanitize');
 const router = express.Router();
 require('dotenv').config();
-const sendEmail = require('../models/mailer');
+const { sendEmail, getConfiguredRecipients } = require('../models/mailer');
 // POST route for form submission
 router.post('/preview-form', validateAndSanitize, async (req, res) => {
   const dbConfig = req.app.get('dbConfig'); // Access DB config from app settings
@@ -101,10 +101,7 @@ router.post('/preview-form', validateAndSanitize, async (req, res) => {
       .query(query);
 
       const main = async () => {
-        const recipients = [{
-          email: process.env.SUPPORT_ADMIN_EMAIL,
-          name: process.env.SUPPORT_ADMIN_NAME,
-        }];
+        const recipients = getConfiguredRecipients();
         const lang = sanitizedFormData.lang;
         const subject = lang === 'fa'
             ? 'درخواست جدید پیش نمایش'
@@ -117,7 +114,7 @@ router.post('/preview-form', validateAndSanitize, async (req, res) => {
             : `You have received a new message from ${sanitizedFormData.FullName} (${sanitizedFormData.Email}):\n\n${sanitizedFormData.SpecificRequests}`;
 
             try {
-              await sendEmail(recipients, subject, text, html, { isAdminNotification: true });
+              await sendEmail(recipients, subject, text, html);
               console.log('Email sent successfully!');
             } catch (error) {
               console.error('Failed to send email:', error.message);

@@ -116,6 +116,7 @@ router.post('/api/elecomp/leads', leadRateLimiter, async (req, res) => {
     }
 
     const body = req.body && typeof req.body === 'object' ? req.body : {};
+    const english = body.locale === 'en';
 
     // Honeypot: silently accept automated submissions without persisting them.
     if (typeof body.website === 'string' && body.website.trim()) {
@@ -136,7 +137,7 @@ router.post('/api/elecomp/leads', leadRateLimiter, async (req, res) => {
 
     const errors = {};
     if (fullName.length < 2) errors.fullName = 'لطفاً نام و نام خانوادگی را وارد کنید.';
-    if (!/^09\d{9}$/.test(mobile)) errors.mobile = 'لطفاً یک شماره موبایل معتبر وارد کنید.';
+    if (!(english ? /^(?:09\d{9}|\+[1-9]\d{6,14})$/.test(mobile) : /^09\d{9}$/.test(mobile))) errors.mobile = english ? 'Enter a valid mobile number including the country code.' : 'لطفاً یک شماره موبایل معتبر وارد کنید.';
     if (rawEmail && (!email || !validator.isEmail(email))) errors.email = 'لطفاً ایمیل معتبر وارد کنید.';
     if (!services.length) errors.services = 'حداقل یک مورد را انتخاب کنید.';
     if (!PROJECT_STAGES.has(projectStage)) errors.projectStage = 'وضعیت پروژه را انتخاب کنید.';
@@ -149,8 +150,8 @@ router.post('/api/elecomp/leads', leadRateLimiter, async (req, res) => {
     }
 
     const attribution = {
-        source: SOURCE,
-        landingPage: LANDING_PAGE,
+        source: english ? 'NWP_EN' : SOURCE,
+        landingPage: english ? '/' : LANDING_PAGE,
         utmSource: getAttributionValue(body.utmSource),
         utmMedium: getAttributionValue(body.utmMedium),
         utmCampaign: getAttributionValue(body.utmCampaign),
@@ -162,7 +163,7 @@ router.post('/api/elecomp/leads', leadRateLimiter, async (req, res) => {
         const pool = await sql.connect(dbConfig);
         const duplicate = await pool.request()
             .input('Mobile', sql.NVarChar(20), mobile)
-            .input('Source', sql.NVarChar(50), SOURCE)
+            .input('Source', sql.NVarChar(50), attribution.source)
             .query(`
                 SELECT TOP 1 LeadId
                 FROM dbo.ElecompLead_tbl

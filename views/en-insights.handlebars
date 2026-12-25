@@ -1,0 +1,10 @@
+{{> __navbaren2026}}
+
+<main id="main-content">
+  <section class="nwp-page-hero"><div class="nwp-shell"><p class="nwp-eyebrow"><span></span> Decision guides</p><h1>Make better decisions about software, web and operations.</h1><p>Explore guidance on solution selection, discovery, CRM, automation, performance, security, APIs and product development.</p></div></section>
+  <section class="nwp-section nwp-shell"><div class="nwp-category-list"><span>Web design</span><span>Custom software</span><span>CRM</span><span>Automation</span><span>APIs and data</span><span>Performance and SEO</span><span>Security</span><span>AI</span></div><div class="nwp-insights-grid nwp-insights-grid--large">{{#each insightGuides}}<article id="{{slug}}"><p>Nick Web Project guide</p><h2>{{title}}</h2><p>{{summary}}</p><ul class="nwp-check-list">{{#each points}}<li>{{this}}</li>{{/each}}</ul><a href="/project-review">Discuss this challenge <span aria-hidden="true">→</span></a></article>{{/each}}</div></section>
+  {{#if blogs}}<section class="nwp-section nwp-section--muted"><div class="nwp-shell"><div class="nwp-section-heading"><p class="nwp-eyebrow"><span></span> Published articles</p><h2>Articles from our knowledge base</h2></div><div class="nwp-insights-grid nwp-insights-grid--large">{{#each blogs}}<article><p>Nick Web Project insights</p><h2>{{Title}}</h2><p>{{Description}}</p><a href="/insights/{{postId}}">Read article <span aria-hidden="true">→</span></a></article>{{/each}}</div></div></section>{{/if}}
+  <section class="nwp-final-cta"><div class="nwp-shell"><div><p class="nwp-eyebrow nwp-eyebrow--light"><span></span> Your real questions</p><h2>If the guides do not answer your question, tell us about your challenge.</h2><p>A free consultation starts with your current situation.</p></div><a class="nwp-button nwp-button--light" href="/project-review">Start a free consultation <span aria-hidden="true">→</span></a></div></section>
+</main>
+
+{{> __footeren2026}}

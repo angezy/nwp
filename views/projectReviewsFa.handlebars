@@ -1,0 +1,35 @@
+<div class="container-fluid">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+    <div><h1 class="h3 mb-1">تشخیص‌های کسب‌وکار</h1><p class="text-muted mb-0">درخواست‌ها و تشخیص اولیه سیستم؛ این برچسب‌ها راه‌حل قطعی نیستند.</p></div>
+    <form class="d-flex gap-2" method="get" action="/dashboard/project-reviewsfa"><input class="form-control" name="search" value="{{search}}" placeholder="جست‌وجوی نام، ایمیل یا کسب‌وکار"><button class="btn btn-primary" type="submit">جست‌وجو</button></form>
+  </div>
+  {{#if submissions}}
+    <div class="row g-4">
+      {{#each submissions}}
+        <div class="col-12">
+          <article class="card shadow-sm">
+            <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <div><strong>{{FullName}}</strong><span class="text-muted ms-2">{{BusinessType}}</span></div>
+              <small class="text-muted">#{{LeadId}} · {{submittedAtDisplay}}</small>
+            </div>
+            <div class="card-body">
+              <div class="alert alert-info"><strong>تشخیص اولیه سیستم:</strong> احتمالاً مناسب برای {{#each diagnosisNeeds}}{{this}}{{#unless @last}} + {{/unless}}{{/each}}<br><small>این جمع‌بندی برای بررسی داخلی است و راه‌حل قطعی محسوب نمی‌شود.</small></div>
+              <div class="row g-3">
+                <div class="col-md-6"><h2 class="h6">مشخصات کسب‌وکار</h2><dl class="row small"><dt class="col-sm-4">حوزه</dt><dd class="col-sm-8">{{BusinessType}}</dd><dt class="col-sm-4">اندازه</dt><dd class="col-sm-8">{{businessSizeDisplay}}</dd><dt class="col-sm-4">مشتریان</dt><dd class="col-sm-8">{{customerTypesDisplay}}</dd></dl></div>
+                <div class="col-md-6"><h2 class="h6">امتیاز و گلوگاه‌ها</h2><p class="small mb-1"><strong>امتیاز اولویت:</strong> {{PriorityScore}} از ۱۰۰ · <strong>پیچیدگی:</strong> {{complexityDisplay}}</p><p class="small mb-0"><strong>حوزه‌های درد:</strong> {{#each diagnosisPains}}{{this}}{{#unless @last}}، {{/unless}}{{/each}}</p></div>
+                <div class="col-md-6"><h2 class="h6">مشکل اصلی</h2><p class="small">{{MainProblem}}</p><p class="small mb-0"><strong>مشکلات انتخاب‌شده:</strong> {{problemsDisplay}}</p></div>
+                <div class="col-md-6"><h2 class="h6">فرایند و ابزارها</h2><p class="small mb-1"><strong>روش فعلی:</strong> {{workflowDisplay}}</p><p class="small mb-0">{{answers.timeConsumingTasks}}</p><p class="small mb-0"><strong>سیستم‌ها:</strong> {{answers.systemsTools}}</p></div>
+                <div class="col-md-6"><h2 class="h6">اهداف و اولویت</h2><p class="small mb-1"><strong>اهداف:</strong> {{goalsDisplay}}</p><p class="small mb-1"><strong>اولویت‌ها:</strong> {{prioritiesDisplay}}</p><p class="small mb-0"><strong>زمان:</strong> {{timelineDisplay}} · <strong>بودجه:</strong> {{budgetDisplay}}</p></div>
+                <div class="col-md-6"><h2 class="h6">پاسخ سؤال نهایی</h2><p class="small mb-0">{{answers.finalProblem}}</p></div>
+                <div class="col-12"><details><summary class="h6">جزئیات پاسخ‌های تشخیصی</summary><div class="row g-2 small mt-2"><div class="col-md-4"><strong>CRM:</strong> {{answers.leadTracking}} / {{answers.lostLeads}} / {{answers.salesStageVisibility}}</div><div class="col-md-4"><strong>سایت:</strong> {{answers.websiteStatus}} · {{answers.websiteUrl}}</div><div class="col-md-4"><strong>یکپارچه‌سازی:</strong> {{answers.needsIntegration}} · {{answers.integrationSystems}}</div><div class="col-md-4"><strong>اتوماسیون:</strong> {{answers.automationTasks}}</div><div class="col-md-4"><strong>گزارش:</strong> {{answers.reportingNeeds}} · {{answers.reportingMethod}}</div><div class="col-md-4"><strong>هوش مصنوعی:</strong> {{answers.aiWorkAreas}} · {{answers.hasKnowledgeBase}}</div></div></details></div>
+                <div class="col-12 border-top pt-3"><h2 class="h6">اطلاعات تماس</h2><p class="small mb-0">{{FullName}} · {{Email}} · {{PhoneNumber}} · {{contactDisplay}} · {{CompanyName}}</p></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      {{/each}}
+    </div>
+  {{else}}
+    <div class="card"><div class="card-body text-center py-5"><h2 class="h5">درخواستی پیدا نشد</h2><p class="text-muted mb-0">هنوز ثبت تشخیص کسب‌وکار وجود ندارد.</p></div></div>
+  {{/if}}
+</div>

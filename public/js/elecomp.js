@@ -7,6 +7,8 @@
     const alertBox = document.getElementById('form-alert');
     const successState = document.getElementById('form-success');
     const submitButton = document.getElementById('submit-button');
+    const submitLabel = submitButton?.querySelector('[data-elecomp-submit-label]');
+    const submitSpinner = submitButton?.querySelector('[data-elecomp-submit-spinner]');
     const startedAtInput = document.getElementById('form-started-at');
     let formStarted = false;
 
@@ -87,7 +89,8 @@
 
         submitButton.disabled = true;
         submitButton.setAttribute('aria-busy', 'true');
-        submitButton.querySelector('span').textContent = '…';
+        if (submitLabel) submitLabel.textContent = 'در حال ارسال…';
+        if (submitSpinner) submitSpinner.hidden = false;
         track('elecomp_form_submit');
 
         try {
@@ -116,7 +119,8 @@
         } finally {
             submitButton.disabled = false;
             submitButton.removeAttribute('aria-busy');
-            submitButton.querySelector('span').textContent = '←';
+            if (submitLabel) submitLabel.textContent = 'ارسال درخواست مشاوره';
+            if (submitSpinner) submitSpinner.hidden = true;
         }
     });
 }());

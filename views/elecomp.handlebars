@@ -19,6 +19,7 @@
     <meta name="twitter:description" content="{{description}}">
     <title>{{title}}</title>
     <link rel="stylesheet" href="/public/css/elecomp.css">
+    <link rel="stylesheet" href="/public/css/site-logo.css">
 </head>
 
 <body class="elecomp-page">
@@ -26,9 +27,8 @@
 
     <header class="site-header page-shell" aria-label="سربرگ صفحه">
         <a class="brand" href="/fa" aria-label="بازگشت به نیک وب پروژه">
-            <span class="brand-mark" aria-hidden="true">N</span>
+            <img class="site-logo site-logo--elecomp" src="/assets/img/%D9%86%DB%8C%DA%A9%20%D9%88%D8%A8%20%D9%BE%D8%B1%D9%88%DA%98%D9%87.svg" alt="نیک وب پروژه">
             <span>
-                <strong>نیک وب پروژه</strong>
                 <small>مهندسی نرم‌افزار برای کسب‌وکار</small>
             </span>
         </a>
@@ -42,7 +42,7 @@
                 <h1 id="hero-title">نرم‌افزاری که با <em>فرآیند واقعی</em> کسب‌وکار شما ساخته می‌شود.</h1>
                 <p class="hero-lead">از یک ایده تا یک سیستم قابل اتکا؛ نیک وب پروژه شریک مهندسی شما برای ساخت پلتفرم‌های وب، نرم‌افزارهای اختصاصی و اتوماسیون کسب‌وکار است.</p>
                 <div class="hero-actions">
-                    <a class="button button-primary" href="#lead-form" data-track="elecomp_cta_click">مشاوره و بررسی پروژه <span aria-hidden="true">←</span></a>
+                    <a class="button button-primary" href="#lead-form" data-track="elecomp_cta_click">مشاوره رایگان <span aria-hidden="true">←</span></a>
                     <a class="button button-secondary" href="#capabilities" data-track="elecomp_cta_click">مشاهده خدمات</a>
                 </div>
                 <p class="source-note"><span class="source-icon" aria-hidden="true">⌁</span> این صفحه برای بازدیدکنندگان الکامپ طراحی شده است.</p>
@@ -135,16 +135,16 @@
                         <div class="field"><label for="description">کوتاه بگویید چه چیزی می‌خواهید بسازید یا چه مشکلی را حل کنید.</label><textarea id="description" name="description" rows="4" maxlength="1200" placeholder="مثلاً می‌خواهیم سفارش‌ها، موجودی و پیگیری مشتریان را در یک سیستم مدیریت کنیم."></textarea></div>
 
                         <input type="hidden" name="utm_source" value="{{utmSource}}"><input type="hidden" name="utm_medium" value="{{utmMedium}}"><input type="hidden" name="utm_campaign" value="{{utmCampaign}}"><input type="hidden" name="utm_content" value="{{utmContent}}"><input type="hidden" name="form_started_at" id="form-started-at"><input class="honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-                        <button class="button button-primary submit-button" type="submit" id="submit-button">ارسال درخواست مشاوره <span aria-hidden="true">←</span></button>
+                        <button class="button button-primary submit-button" type="submit" id="submit-button"><span data-elecomp-submit-label>ارسال درخواست مشاوره</span><span class="submit-spinner" aria-hidden="true" data-elecomp-submit-spinner hidden></span></button>
                         <p class="privacy-note">با ارسال فرم، درخواست شما برای تیم نیک وب پروژه ثبت و بررسی می‌شود.</p>
                     </form>
-                    <div class="success-state" id="form-success" hidden tabindex="-1"><span class="success-mark" aria-hidden="true">✓</span><span class="form-step">درخواست دریافت شد</span><h3>ممنون که مسئله‌تان را با ما در میان گذاشتید.</h3><p>اطلاعات شما ثبت شد. تیم نیک وب پروژه برای بررسی اولیه و هماهنگی گفت‌وگوی بعدی با شما تماس می‌گیرد.</p><div class="success-actions"><a class="button button-primary" href="/fa">بازگشت به سایت</a><a class="text-link" href="#capabilities">مرور خدمات <span aria-hidden="true">←</span></a></div></div>
+                    <div class="success-state" id="form-success" hidden tabindex="-1"><span class="success-mark" aria-hidden="true">✓</span><span class="form-step">درخواست شما با موفقیت ارسال شد</span><h3>ممنون که مسئله‌تان را با ما در میان گذاشتید.</h3><p>اطلاعات شما ثبت شد. تیم نیک وب پروژه برای بررسی اولیه و هماهنگی گفت‌وگوی بعدی با شما تماس می‌گیرد.</p><div class="success-actions"><a class="button button-primary" href="/fa">بازگشت به سایت</a><a class="text-link" href="#capabilities">مرور خدمات <span aria-hidden="true">←</span></a></div></div>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="site-footer page-shell"><a class="brand" href="/fa"><span class="brand-mark" aria-hidden="true">N</span><span><strong>نیک وب پروژه</strong><small>مهندسی نرم‌افزار برای کسب‌وکار</small></span></a><p>برای کسب‌وکارهایی که راهکار آماده، پاسخ کامل مسئله‌شان نیست.</p><a class="footer-home" href="/fa">ورود به سایت اصلی <span aria-hidden="true">←</span></a></footer>
+    <footer class="site-footer page-shell"><a class="brand" href="/fa"><img class="site-logo site-logo--elecomp" src="/assets/img/%D9%86%DB%8C%DA%A9%20%D9%88%D8%A8%20%D9%BE%D8%B1%D9%88%DA%98%D9%87.svg" alt="نیک وب پروژه"></a><p>برای کسب‌وکارهایی که راهکار آماده، پاسخ کامل مسئله‌شان نیست.</p><a class="footer-home" href="/fa">ورود به سایت اصلی <span aria-hidden="true">←</span></a></footer>
 
     <script src="/public/js/elecomp.js" defer></script>
 </body>

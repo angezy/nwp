@@ -6,7 +6,10 @@ let accessTokenExpiresAt = 0;
 
 const isEnabled = () => process.env.SENDPULSE_ENABLED === 'true';
 
-const isPlaceholder = (value) => !value || value.startsWith('replace-with-');
+const isPlaceholder = (value) => {
+  const normalized = typeof value === 'string' ? value.trim() : '';
+  return !normalized || normalized.startsWith('replace-with-');
+};
 
 const getErrorMessage = (data) => {
   if (typeof data === 'string') return data;
@@ -53,6 +56,10 @@ const getAccessToken = async () => {
   });
   const data = await parseResponse(response);
 
+  if (!data.access_token) {
+    throw new Error('SendPulse did not return an access token.');
+  }
+
   accessToken = data.access_token;
   const expiresInSeconds = Number(data.expires_in) || 3600;
   accessTokenExpiresAt = Date.now() + Math.max(expiresInSeconds - 60, 60) * 1000;
@@ -60,9 +67,27 @@ const getAccessToken = async () => {
   return accessToken;
 };
 
-const formatRecipients = (recipients = []) => recipients
-  .filter((recipient) => recipient && recipient.email)
-  .map(({ email, name }) => ({ email, name }));
+const formatRecipients = (recipients = []) => (Array.isArray(recipients) ? recipients : [])
+  .filter((recipient) => recipient && typeof recipient.email === 'string' && recipient.email.trim())
+  .map(({ email, name }) => {
+    const recipient = { email: email.trim() };
+    if (typeof name === 'string' && name.trim()) recipient.name = name.trim();
+    return recipient;
+  });
+
+const getConfiguredRecipients = () => {
+  const recipients = [...new Set([
+    process.env.RECIPIENT_EMAIL1,
+    process.env.RECIPIENT_EMAIL2,
+  ].map((email) => (typeof email === 'string' ? email.trim() : '')).filter(Boolean))]
+    .map((email) => ({ email }));
+
+  if (!recipients.length) {
+    throw new Error('SendPulse recipients are missing. Set RECIPIENT_EMAIL1 or RECIPIENT_EMAIL2 in .env.');
+  }
+
+  return recipients;
+};
 
 const sendEmail = async (recipients, subject, text, html, options = {}) => {
   if (!isEnabled()) {
@@ -70,25 +95,27 @@ const sendEmail = async (recipients, subject, text, html, options = {}) => {
     return { skipped: true };
   }
 
-  const token = await getAccessToken();
-  const isAdminNotification = options.isAdminNotification === true;
-  const fromEmail = isAdminNotification
-    ? process.env.SENDPULSE_ADMIN_FROM_EMAIL
-    : process.env.SENDPULSE_FROM_EMAIL;
-  const fromName = isAdminNotification
-    ? process.env.SENDPULSE_ADMIN_FROM_NAME
-    : process.env.SENDPULSE_FROM_NAME;
-
+  const fromEmail = process.env.SENDER_EMAIL;
+  const fromName = process.env.SENDER_NAME;
   if (isPlaceholder(fromEmail) || isPlaceholder(fromName)) {
-    throw new Error('SendPulse sender settings are missing in .env.');
+    throw new Error('SendPulse sender settings are missing. Set SENDER_EMAIL and SENDER_NAME in .env.');
   }
+
+  const to = formatRecipients(
+    Array.isArray(recipients) && recipients.length ? recipients : getConfiguredRecipients()
+  );
+  if (!to.length) {
+    throw new Error('SendPulse recipients are invalid or missing.');
+  }
+
+  const token = await getAccessToken();
 
   const email = {
     html: Buffer.from(html || '', 'utf8').toString('base64'),
     text: text || '',
     subject,
     from: { email: fromEmail, name: fromName },
-    to: formatRecipients(recipients),
+    to,
   };
 
   if (options.replyTo) {
@@ -117,4 +144,4 @@ const sendEmail = async (recipients, subject, text, html, options = {}) => {
   return data;
 };
 
-module.exports = sendEmail;
+module.exports = { sendEmail, getConfiguredRecipients };

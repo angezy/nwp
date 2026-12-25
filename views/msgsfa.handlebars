@@ -1,31 +1,10 @@
-<div class="row">
-  <div class="col-12">
-    <div class="card mb-4">
-      <div class="card-header pb-0">
-        <h6>پیام های تماس با ما </h6>
-      </div>
-      <div class="card-body px-0 pt-0 pb-2">
-        <div class="table-responsive p-0">
-          <table class="table align-items-center mb-0">
-            <thead>
-              <tr>
-                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">نام کامل</th>
-                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"> ایمیل </th>
-                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"> پیام </th>
-              </tr>
-            </thead>
-             <tbody>
-              {{#each messages}}
-                <tr>
-                  <td>{{this.FullName}}</td>
-                  <td>{{this.Email}}</td>
-                  <td>{{this.content}}</td>
-                </tr>
-              {{/each}}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+<section class="contact-messages" dir="rtl" aria-labelledby="contact-messages-title">
+  <div class="contact-messages__heading"><div><p class="text-sm text-secondary mb-1">صندوق ورودی</p><h1 id="contact-messages-title" class="h4 mb-1">پیام‌های تماس</h1><p class="text-sm text-secondary mb-0">پیام‌های ثبت‌شده از صفحه تماس فارسی را بررسی و پیگیری کنید.</p></div><span class="contact-messages__count">{{messages.length}} پیام</span></div>
+  <div class="card contact-messages__card"><div class="card-header border-bottom d-flex flex-wrap gap-3 align-items-center justify-content-between"><label class="contact-messages__search mb-0" for="message-search"><span class="visually-hidden">جست‌وجو در پیام‌ها</span><i class="fas fa-search" aria-hidden="true"></i><input id="message-search" class="form-control" type="search" placeholder="جست‌وجو در نام، ایمیل یا متن پیام" autocomplete="off" data-message-search></label><span class="text-sm text-secondary" data-message-results>{{messages.length}} پیام</span></div><div class="card-body p-0"><div class="table-responsive"><table class="table align-items-center mb-0 contact-messages__table"><thead><tr><th scope="col">فرستنده</th><th scope="col">ایمیل</th><th scope="col">پیام</th></tr></thead><tbody>{{#each messages}}<tr data-message-row data-message-searchable="{{this.FullName}} {{this.Email}} {{this.content}}"><td><strong>{{this.FullName}}</strong></td><td><a href="mailto:{{this.Email}}">{{this.Email}}</a></td><td class="contact-messages__content">{{this.content}}</td></tr>{{/each}}<tr {{#if messages.length}}hidden{{/if}} data-message-empty><td colspan="3" class="text-center text-secondary py-5">هنوز پیامی از فرم تماس دریافت نشده است.</td></tr><tr hidden data-message-no-results><td colspan="3" class="text-center text-secondary py-5">پیامی مطابق جست‌وجوی شما پیدا نشد.</td></tr></tbody></table></div></div></div>
+</section>
+<style>
+.contact-messages { max-width: 1250px; margin: 0 auto; }.contact-messages__heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin: .5rem 0 1.5rem; }.contact-messages__count { padding: .4rem .75rem; border-radius: 99px; background: #eaf2ff; color: #344767; font-size: .78rem; font-weight: 700; white-space: nowrap; }.contact-messages__card { overflow: hidden; border: 1px solid #e8ecf3; box-shadow: none; }.contact-messages__search { position: relative; width: min(100%, 25rem); }.contact-messages__search i { position: absolute; z-index: 1; top: 50%; right: .85rem; color: #8392ab; transform: translateY(-50%); }.contact-messages__search input { padding-right: 2.4rem; }.contact-messages__table th { padding: 1rem; color: #8392ab; font-size: .7rem; font-weight: 700; }.contact-messages__table td { padding: 1rem; color: #344767; vertical-align: top; }.contact-messages__table a { color: #5e72e4; text-decoration: none; }.contact-messages__table a:hover { text-decoration: underline; }.contact-messages__content { min-width: 18rem; max-width: 42rem; line-height: 1.8; overflow-wrap: anywhere; white-space: pre-wrap; }@media (max-width: 575px) { .contact-messages__heading { align-items: start; flex-direction: column; } .contact-messages__content { min-width: 15rem; } }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () { const search = document.querySelector('[data-message-search]'); if (!search) return; const rows = Array.from(document.querySelectorAll('[data-message-row]')); const results = document.querySelector('[data-message-results]'); const noResults = document.querySelector('[data-message-no-results]'); search.addEventListener('input', function () { const term = search.value.trim().toLocaleLowerCase('fa-IR'); let visible = 0; rows.forEach(function (row) { const matches = !term || row.dataset.messageSearchable.toLocaleLowerCase('fa-IR').includes(term); row.hidden = !matches; if (matches) visible += 1; }); results.textContent = visible + ' از ' + rows.length + ' پیام'; noResults.hidden = visible !== 0 || rows.length === 0; }); });
+</script>

@@ -1,0 +1,36 @@
+<section class="nwp-consultation-section" id="free-consultation" aria-labelledby="free-consultation-title">
+  <div class="nwp-shell nwp-consultation-grid">
+    <div class="nwp-consultation-intro">
+      <p class="nwp-eyebrow"><span></span> A simple first step</p>
+      <h2 id="free-consultation-title">Before you decide, <em>get a free consultation.</em></h2>
+      <p class="nwp-consultation-lead">Choose your topic and leave your name and mobile number. We will contact you for a focused initial conversation.</p>
+      <div class="nwp-consultation-promises" aria-label="Free consultation benefits">
+        <div><span>✓</span><p><strong>No commitment</strong><small>We understand your challenge and explore a suitable solution.</small></p></div>
+        <div><span>1</span><p><strong>Get started in a minute</strong><small>A short form with the essential information.</small></p></div>
+      </div>
+    </div>
+
+    <div class="nwp-consultation-card">
+      <div class="nwp-consultation-card__head"><div><p class="nwp-form-kicker">Consultation form</p><h2>What can we help you with?</h2></div><span class="nwp-consultation-time">Free</span></div>
+      <p class="nwp-consultation-hint">Choose a card to open the contact form.</p>
+      <div class="nwp-consultation-options" role="radiogroup" aria-label="Choose consultation topic">
+        <button type="button" class="nwp-consultation-option nwp-consultation-option--featured" data-service-card data-service="consultation" data-service-label="Free consultation" aria-pressed="false"><span class="nwp-consultation-option__icon" aria-hidden="true">✦</span><span class="nwp-consultation-option__copy"><strong>Free consultation</strong><small>Unsure where to start?</small></span><span class="nwp-consultation-option__arrow" aria-hidden="true">→</span></button>
+        <button type="button" class="nwp-consultation-option" data-service-card data-service="website" data-service-label="Website and e-commerce" aria-pressed="false"><span class="nwp-consultation-option__icon" aria-hidden="true">⌁</span><span class="nwp-consultation-option__copy"><strong>Website and e-commerce</strong><small>Build a professional, scalable experience.</small></span><span class="nwp-consultation-option__arrow" aria-hidden="true">→</span></button>
+        <button type="button" class="nwp-consultation-option" data-service-card data-service="crm" data-service-label="CRM and automation" aria-pressed="false"><span class="nwp-consultation-option__icon" aria-hidden="true">◎</span><span class="nwp-consultation-option__copy"><strong>CRM and automation</strong><small>Organize sales and repetitive workflows.</small></span><span class="nwp-consultation-option__arrow" aria-hidden="true">→</span></button>
+        <button type="button" class="nwp-consultation-option" data-service-card data-service="custom_software" data-service-label="Custom software" aria-pressed="false"><span class="nwp-consultation-option__icon" aria-hidden="true">⌘</span><span class="nwp-consultation-option__copy"><strong>Custom software</strong><small>A tailored solution for your processes.</small></span><span class="nwp-consultation-option__arrow" aria-hidden="true">→</span></button>
+      </div>
+
+      <div class="nwp-consultation-selected" data-selected-service hidden><span class="nwp-consultation-selected__dot" aria-hidden="true"></span><span>Your selection: <strong data-selected-service-label></strong></span></div>
+
+      <form id="consultation-lead-form" class="nwp-consultation-form" novalidate hidden>
+        <div class="nwp-form-status" id="consultation-form-status" role="alert" aria-live="polite" hidden></div>
+        <div class="nwp-consultation-fields"><label for="consultation-name">Full name <span>*</span><input id="consultation-name" name="fullName" type="text" autocomplete="name" maxlength="150" minlength="2" required placeholder="e.g. Sarah Smith"><small class="nwp-consultation-error" data-error-for="fullName"></small></label><label for="consultation-mobile">Mobile number <span>*</span><input id="consultation-mobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" minlength="7" required placeholder="e.g. +1 212 555 0123"><small class="nwp-consultation-error" data-error-for="mobile"></small></label></div>
+        <input type="hidden" name="services"><input type="hidden" name="projectStage" value="idea"><input type="hidden" name="formStartedAt" id="consultation-form-started-at"><input type="hidden" name="utmSource"><input type="hidden" name="utmMedium"><input type="hidden" name="utmCampaign"><input type="hidden" name="utmContent"><input class="nwp-honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="nwp-button nwp-button--primary nwp-consultation-submit" id="consultation-submit"><span data-consultation-submit-label>Request a free consultation</span><span class="nwp-consultation-spinner" data-consultation-spinner aria-hidden="true" hidden></span></button>
+        <p class="nwp-consultation-privacy">Your information is used to arrange this consultation.</p>
+      </form>
+
+      <div class="nwp-consultation-success" data-consultation-success tabindex="-1" hidden><span class="nwp-consultation-success__mark" aria-hidden="true">✓</span><p class="nwp-form-kicker">Request received</p><h3>We will contact you shortly.</h3><p>Your consultation request has been received. Nick Web Project will get in touch to arrange the initial conversation.</p><a class="nwp-button nwp-button--primary" href="/">Back to homepage</a></div>
+    </div>
+  </div>
+</section>

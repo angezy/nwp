@@ -1,12 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="Start your development with Nicks Web projects.">
-    <meta name="author" content="Nick">
+    <meta name="description" content="{{#if metaDescription}}{{metaDescription}}{{else}}Nick Web Project creates professional websites and digital experiences for growing businesses.{{/if}}">
+    <meta name="author" content="Nick Web Project">
+    <meta name="robots" content="{{#if robots}}{{robots}}{{else}}index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1{{/if}}">
+    <meta name="theme-color" content="#695aa6">
+    {{#if canonicalUrl}}<link rel="canonical" href="{{canonicalUrl}}">{{/if}}
+    {{#if canonicalUrl}}<link rel="alternate" hreflang="en" href="{{canonicalUrl}}">{{/if}}
+    {{#if alternateUrl}}<link rel="alternate" hreflang="fa-IR" href="{{alternateUrl}}">
+    <link rel="alternate" hreflang="x-default" href="{{canonicalUrl}}">{{/if}}
+    {{#if canonicalUrl}}<meta property="og:url" content="{{canonicalUrl}}">{{/if}}
+    <meta property="og:type" content="{{#if ogType}}{{ogType}}{{else}}website{{/if}}">
+    <meta property="og:site_name" content="Nick Web Project">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="{{title}}">
+    <meta property="og:description" content="{{#if metaDescription}}{{metaDescription}}{{else}}Nick Web Project creates professional websites and digital experiences for growing businesses.{{/if}}">
+    {{#if ogImage}}<meta property="og:image" content="{{ogImage}}">{{/if}}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{title}}">
+    <meta name="twitter:description" content="{{#if metaDescription}}{{metaDescription}}{{else}}Nick Web Project creates professional websites and digital experiences for growing businesses.{{/if}}">
+    {{#if ogImage}}<meta name="twitter:image" content="{{ogImage}}">{{/if}}
     <title>{{title}}</title>
+    {{#if schemaJsonLd}}<script type="application/ld+json">{{{schemaJsonLd}}}</script>{{/if}}
     <!-- font icons -->
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=keyboard_arrow_down" />
@@ -14,6 +32,7 @@
     <link rel="stylesheet" href="/public/css/tailwindorg.css" />
     <!-- Bootstrap + Meyawo main styles -->
     <link rel="stylesheet" href="/public/css/meyawo.css">
+    <link rel="stylesheet" href="/public/css/site-logo.css">
 
     <link rel="stylesheet" href="/assets/css/is.css">
 

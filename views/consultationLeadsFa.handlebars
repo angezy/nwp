@@ -1,0 +1,69 @@
+<section class="consultation-leads-page" dir="rtl" aria-labelledby="consultation-leads-title">
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div>
+      <p class="text-sm text-secondary mb-1">صندوق ورودی فروش</p>
+      <h1 id="consultation-leads-title" class="h4 mb-1">لیدهای مشاوره رایگان</h1>
+      <p class="text-sm text-secondary mb-0">درخواست‌های ثبت‌شده از فرم کارت‌محور سایت را پیگیری کنید.</p>
+    </div>
+    <form class="d-flex gap-2" method="get" action="/dashboard/leadsfa" role="search">
+      <label class="visually-hidden" for="consultation-lead-search">جست‌وجوی لید</label>
+      <input id="consultation-lead-search" class="form-control" name="search" value="{{search}}" placeholder="نام، موبایل یا موضوع..." autocomplete="off">
+      <button class="btn btn-primary mb-0" type="submit">جست‌وجو</button>
+      {{#if search}}<a class="btn btn-outline-secondary mb-0" href="/dashboard/leadsfa">پاک کردن</a>{{/if}}
+    </form>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+      <div class="card h-100"><div class="card-body"><p class="text-sm text-secondary mb-1">تعداد لیدهای نمایش‌داده‌شده</p><h2 class="h4 mb-0">{{leadSummary.total}}</h2></div></div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <div class="card h-100"><div class="card-body"><p class="text-sm text-secondary mb-1">مسیر پیگیری</p><h2 class="h6 mb-0">تماس با موبایل</h2></div></div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm consultation-leads-card">
+    <div class="card-header border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div><h2 class="h6 mb-1">درخواست‌های جدید</h2><p class="text-sm text-secondary mb-0">آخرین لیدها در ابتدای فهرست نمایش داده می‌شوند.</p></div>
+      <span class="badge bg-gradient-primary">{{leadSummary.total}} لید</span>
+    </div>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table align-items-center mb-0 consultation-leads-table">
+          <thead><tr><th>مخاطب</th><th>موضوع درخواست</th><th>توضیحات</th><th>منبع</th><th>ثبت شده</th></tr></thead>
+          <tbody>
+            {{#each leads}}
+              <tr>
+                <td>
+                  <strong class="d-block">{{FullName}}</strong>
+                  <a class="consultation-leads-phone" href="tel:{{Mobile}}" dir="ltr">{{Mobile}}</a>
+                  {{#if Email}}<a class="d-block text-xs consultation-leads-email" href="mailto:{{Email}}">{{emailDisplay}}</a>{{/if}}
+                  {{#if CompanyName}}<span class="d-block text-xs text-secondary">{{companyDisplay}}</span>{{/if}}
+                </td>
+                <td><span class="badge bg-gradient-info">{{servicesDisplay}}</span><small class="d-block text-secondary mt-2">{{projectStageDisplay}}</small></td>
+                <td class="consultation-leads-description">{{descriptionDisplay}}</td>
+                <td><span class="text-sm">{{sourceDisplay}}</span><code class="d-block consultation-leads-path">{{landingPageDisplay}}</code>{{#if Referrer}}<details class="mt-2"><summary class="text-xs">ارجاع‌دهنده</summary><small class="text-secondary consultation-leads-referrer">{{referrerDisplay}}</small></details>{{/if}}</td>
+                <td class="text-nowrap">{{submittedAtDisplay}}</td>
+              </tr>
+            {{else}}
+              <tr><td colspan="5" class="text-center text-secondary py-5">هنوز لید مشاوره‌ای ثبت نشده است.</td></tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.consultation-leads-page { max-width: 1450px; margin: 0 auto; }
+.consultation-leads-card { overflow: hidden; }
+.consultation-leads-table th { padding: 1rem; color: #8392ab; font-size: .7rem; white-space: nowrap; }
+.consultation-leads-table td { padding: 1rem; color: #344767; vertical-align: top; }
+.consultation-leads-phone { display: inline-block; margin-top: .35rem; color: #5e72e4; text-decoration: none; direction: ltr; }
+.consultation-leads-phone:hover, .consultation-leads-email:hover { text-decoration: underline; }
+.consultation-leads-email { color: #5e72e4; text-decoration: none; overflow-wrap: anywhere; }
+.consultation-leads-description { min-width: 17rem; max-width: 30rem; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+.consultation-leads-path { display: block; direction: ltr; text-align: right; color: #8392ab; font-size: .72rem; margin-top: .35rem; }
+.consultation-leads-referrer { display: block; max-width: 14rem; direction: ltr; text-align: right; overflow-wrap: anywhere; }
+</style>

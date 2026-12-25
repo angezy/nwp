@@ -59,6 +59,92 @@ const publicSitemapPages = [
     { path: '/elecomp', changefreq: 'monthly', priority: '0.9' },
 ];
 
+const englishHomeFaq = [
+    {
+        question: 'What services does Nick Web Project provide?',
+        answer: 'We help businesses with web design, web development, performance improvements, technical SEO, security, and custom digital solutions.',
+    },
+    {
+        question: 'How much does a professional website cost?',
+        answer: 'The cost depends on the scope, content, integrations, and level of customization. We review the project first and then recommend a clear, realistic scope.',
+    },
+    {
+        question: 'How long does it take to build a website?',
+        answer: 'The timeline depends on the number of pages, content readiness, integrations, and review cycles. We confirm the delivery plan after the initial project review.',
+    },
+    {
+        question: 'Can you improve my existing website instead of rebuilding it?',
+        answer: 'Yes. We can review the current design, performance, mobile experience, content structure, and technical issues before recommending focused improvements or a rebuild.',
+    },
+    {
+        question: 'Will my website work well on phones and tablets?',
+        answer: 'Yes. Responsive layouts are planned for mobile, tablet, and desktop so visitors can use your website comfortably on the devices they already use.',
+    },
+    {
+        question: 'Can you connect forms, payments, CRM systems, or APIs?',
+        answer: 'We can assess the required integration, available documentation, security considerations, and project scope before implementation.',
+    },
+    {
+        question: 'Is search engine optimization included?',
+        answer: 'Technical SEO can be included in the project scope, including page structure, metadata, internal links, performance basics, and search-friendly content organization.',
+    },
+    {
+        question: 'Can I edit my website after launch?',
+        answer: 'Yes. The editing options depend on how the website is built. We can provide a manageable editing workflow and explain the key parts during handover.',
+    },
+    {
+        question: 'Do you provide support after the website goes live?',
+        answer: 'Ongoing maintenance and support can be arranged for updates, improvements, troubleshooting, and future development.',
+    },
+    {
+        question: 'How do I start a website project?',
+        answer: 'Send us your goals, current website if you have one, target audience, and the main problem you want to solve. We will use that information to recommend the next step.',
+    },
+];
+
+const buildEnglishHomeSchema = (siteUrl, canonicalUrl, title, description, imageUrl) => JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'ProfessionalService',
+            '@id': siteUrl + '/#organization',
+            name: 'Nick Web Project',
+            url: siteUrl,
+            image: imageUrl,
+            areaServed: { '@type': 'Country', name: 'Iran' },
+            availableLanguage: ['en-US', 'fa-IR'],
+            knowsAbout: ['web design', 'web development', 'technical SEO', 'website performance', 'web security'],
+        },
+        {
+            '@type': 'WebSite',
+            '@id': siteUrl + '/#website',
+            url: siteUrl,
+            name: 'Nick Web Project',
+            inLanguage: 'en',
+            publisher: { '@id': siteUrl + '/#organization' },
+        },
+        {
+            '@type': 'WebPage',
+            '@id': canonicalUrl + '#webpage',
+            url: canonicalUrl,
+            name: title,
+            description,
+            inLanguage: 'en',
+            isPartOf: { '@id': siteUrl + '/#website' },
+            about: { '@id': siteUrl + '/#organization' },
+        },
+        {
+            '@type': 'FAQPage',
+            '@id': canonicalUrl + '#faq',
+            mainEntity: englishHomeFaq.map(({ question, answer }) => ({
+                '@type': 'Question',
+                name: question,
+                acceptedAnswer: { '@type': 'Answer', text: answer },
+            })),
+        },
+    ],
+}).replace(/</g, '\\u003c');
+
 const xmlEscape = (value) => String(value)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -104,7 +190,21 @@ router.get('/', async (req, res) => {
         // اگر ایران نبود
         const blogPosts = await fetchBlogPosts();
         const recentPosts = blogPosts.slice(0, 4);
-        res.render('index', { title: `Nick Web Project`, blogs: recentPosts });
+        const siteUrl = (process.env.PUBLIC_SITE_URL || process.env.SITE_URL || 'https://nickswebprojects.site').replace(/\/+$/, '');
+        const canonicalUrl = siteUrl + '/';
+        const title = 'Professional Website Design & Development | Nick Web Project';
+        const description = 'Nick Web Project creates professional websites, web applications, technical SEO foundations, performance improvements, and secure digital experiences for growing businesses.';
+        const imageUrl = siteUrl + '/public/imgs/header.jpg';
+        res.render('index', {
+            title,
+            blogs: recentPosts,
+            faqItems: englishHomeFaq,
+            metaDescription: description,
+            canonicalUrl,
+            alternateUrl: siteUrl + '/fa',
+            ogImage: imageUrl,
+            schemaJsonLd: buildEnglishHomeSchema(siteUrl, canonicalUrl, title, description, imageUrl),
+        });
 
     } catch (err) {
         res.status(500).send(err.message);

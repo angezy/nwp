@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{metaDescription}}">
   <meta name="author" content="نیک وب پروژه">
-  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
-  <meta name="theme-color" content="#10233f">
+  <meta name="robots" content="{{#if robots}}{{robots}}{{else}}index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1{{/if}}">
+  <meta name="theme-color" content="#e4572e">
   <link rel="canonical" href="{{canonicalUrl}}">
   <link rel="alternate" hreflang="fa-IR" href="{{canonicalUrl}}">
-  <link rel="alternate" hreflang="en" href="{{alternateUrl}}">
-  <link rel="alternate" hreflang="x-default" href="{{alternateUrl}}">
+  {{#if alternateUrl}}<link rel="alternate" hreflang="en" href="{{alternateUrl}}">
+  <link rel="alternate" hreflang="x-default" href="{{alternateUrl}}">{{/if}}
   <meta property="og:locale" content="fa_IR">
   <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{{#if ogType}}{{ogType}}{{else}}website{{/if}}">
   <meta property="og:site_name" content="نیک وب پروژه">
   <meta property="og:title" content="{{title}}">
   <meta property="og:description" content="{{metaDescription}}">
@@ -26,11 +26,15 @@
   <meta name="twitter:image" content="{{ogImage}}">
   <title>{{title}}</title>
   {{#if schemaJsonLd}}<script type="application/ld+json">{{{schemaJsonLd}}}</script>{{/if}}
-  <link rel="stylesheet" href="/public/css/nwp-fa.css">
+  <link rel="preload" href="/public/fonts/KamranB.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/public/css/nwp-fa.css?v=6">
+  <link rel="stylesheet" href="/public/css/site-logo.css">
+  <link rel="stylesheet" href="/public/css/consultation-cards.css?v=3">
 </head>
 <body>
   <a class="nwp-skip-link" href="#main-content">پرش به محتوای اصلی</a>
   {{{body}}}
-  <script src="/public/js/nwp-fa.js" defer></script>
+  <script src="/public/js/nwp-fa.js?v=6" defer></script>
+  <script src="/public/js/consultation-cards.js?v=3" defer></script>
 </body>
 </html>

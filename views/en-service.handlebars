@@ -1,0 +1,20 @@
+{{> __navbaren2026}}
+
+<main id="main-content">
+  <section class="nwp-page-hero nwp-page-hero--service"><div class="nwp-shell"><nav class="nwp-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/services">Services</a><span>/</span><span>{{service.name}}</span></nav><p class="nwp-eyebrow"><span></span> {{service.category}}</p><h1>{{service.name}}</h1><p>{{service.summary}}</p><div class="nwp-action-row"><a class="nwp-button nwp-button--primary" href="/project-review">Review this project <span aria-hidden="true">→</span></a><a class="nwp-button nwp-button--secondary" href="/process">Our process</a></div></div></section>
+
+  <section class="nwp-section nwp-shell nwp-detail-grid"><article class="nwp-detail-lead"><p class="nwp-eyebrow"><span></span> The challenge we solve</p><h2>{{service.problem}}</h2><p>We clarify your current situation, constraints, users and project goals before proposing a solution.</p></article><aside class="nwp-detail-aside"><h2>Who is this for?</h2><ul>{{#each service.audience}}<li>{{this}}</li>{{/each}}</ul></aside></section>
+
+  <section class="nwp-section nwp-section--muted"><div class="nwp-shell nwp-outcome-layout"><div><p class="nwp-eyebrow"><span></span> Outcomes and value</p><h2>What should this service achieve?</h2><p>{{service.value}}</p><ul class="nwp-service-outcomes">{{#each service.outcomes}}<li>{{this}}</li>{{/each}}</ul></div><div class="nwp-architecture-card"><h3>Example use cases</h3><ul class="nwp-check-list">{{#each service.useCases}}<li>{{this}}</li>{{/each}}</ul></div></div></section>
+
+  <section class="nwp-section nwp-shell nwp-two-column"><div><p class="nwp-eyebrow"><span></span> Deliverables</p><h2>What will we define and deliver?</h2><ul class="nwp-check-list">{{#each service.deliverables}}<li>{{this}}</li>{{/each}}</ul></div><div><p class="nwp-eyebrow"><span></span> Technical depth</p><h2>Engineering for reliability and future growth</h2><ul class="nwp-check-list">{{#each service.technicalNotes}}<li>{{this}}</li>{{/each}}</ul><div class="nwp-service-tech-tags">{{#each service.technologies}}<span>{{this}}</span>{{/each}}</div></div></section>
+
+  <section class="nwp-section nwp-section--ink"><div class="nwp-shell nwp-two-column"><div><p class="nwp-eyebrow nwp-eyebrow--light"><span></span> Implementation process</p><h2>A shared process tailored to your project</h2><p>Assessment, scope, design and development, testing and delivery each have clear decision points.</p></div><ol class="nwp-number-list"><li><b>01</b><div><h3>Assessment</h3><p>Challenges, users, assets and constraints.</p></div></li><li><b>02</b><div><h3>Scope and architecture</h3><p>Deliverables, priorities and risks.</p></div></li><li><b>03</b><div><h3>Implementation and testing</h3><p>Development with reviews of key scenarios.</p></div></li><li><b>04</b><div><h3>Delivery and improvement</h3><p>Launch, access and next steps.</p></div></li></ol></div></section>
+
+  <section class="nwp-section nwp-shell"><div class="nwp-section-heading"><p class="nwp-eyebrow"><span></span> Frequently asked questions</p><h2>Before getting started</h2></div><div class="nwp-faq-list">{{#each service.faq}}<details><summary>{{q}}<span aria-hidden="true">+</span></summary><p>{{a}}</p></details>{{/each}}</div></section>
+
+  <section class="nwp-section nwp-shell"><div class="nwp-section-heading"><p class="nwp-eyebrow"><span></span> Related services</p><h2>Explore complementary solutions</h2></div><div class="nwp-related-grid">{{#each relatedServices}}<a href="/services/{{slug}}"><h3>{{name}}</h3><p>{{summary}}</p><span aria-hidden="true">→</span></a>{{/each}}</div></section>
+  <section class="nwp-final-cta"><div class="nwp-shell"><div><p class="nwp-eyebrow nwp-eyebrow--light"><span></span> Next step</p><h2>Planning your {{service.shortName}} project?</h2><p>Share your initial requirements so we can explore the right technical approach.</p></div><a class="nwp-button nwp-button--light" href="/project-review">Request a free consultation <span aria-hidden="true">→</span></a></div></section>
+</main>
+
+{{> __footeren2026}}
