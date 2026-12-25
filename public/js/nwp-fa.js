@@ -200,7 +200,7 @@
     showStatus(message('لطفاً موارد این مرحله را کامل کنید.', 'Please complete the required fields in this step.'));
     return false;
   };
-  const setStep = (index) => {
+  const setStep = (index, focusStep = true) => {
     activeStep = Math.max(0, Math.min(index, steps.length - 1));
     syncConditionals();
     steps.forEach((step, stepIndex) => { step.hidden = stepIndex !== activeStep; });
@@ -215,7 +215,10 @@
     progressLabel.textContent = message(`مرحله ${activeStep + 1} از ${steps.length}`, `Step ${activeStep + 1} of ${steps.length}`);
     progressBar.style.width = `${((activeStep + 1) / steps.length) * 100}%`;
     clearStatus();
-    steps[activeStep].querySelector('legend')?.focus();
+    if (focusStep) {
+      indicators[activeStep]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      steps[activeStep].querySelector('legend')?.focus();
+    }
   };
 
   const query = new URLSearchParams(window.location.search);
@@ -279,5 +282,5 @@
       if (submitSpinner) submitSpinner.hidden = true;
     }
   });
-  setStep(0);
+  setStep(0, false);
 })();

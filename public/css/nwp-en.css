@@ -24,11 +24,23 @@ body { text-align: start; font-size: 1rem; line-height: 1.65; }
 .nwp-form-actions [data-form-prev] { margin-left: 0; margin-right: auto; }
 .nwp-product-dashboard { direction: ltr; }
 .nwp-product-sidebar button { font-size: .58rem; overflow-wrap: anywhere; }
+.nwp-product-chart > i:nth-of-type(1) { right: auto; left: 8%; }
+.nwp-product-chart > i:nth-of-type(2) { right: auto; left: 24%; }
+.nwp-product-chart > i:nth-of-type(3) { right: auto; left: 40%; }
+.nwp-product-chart > i:nth-of-type(4) { right: auto; left: 56%; }
+.nwp-product-chart > i:nth-of-type(5) { right: auto; left: 72%; }
+.nwp-chart-label--one { right: auto; left: 8%; }
+.nwp-chart-label--two { right: auto; left: 39%; }
+.nwp-chart-label--three { left: auto; right: 7%; }
 .nwp-diagnostic-trigger, .nwp-consultation-option { text-align: start; }
 .nwp-product-showcase__note, .nwp-diagnostic-trigger { line-height: 1.5; }
 .nwp-consultation-lead { line-height: 1.65; }
 .nwp-contact-form input:not([type="hidden"]), .nwp-contact-form textarea { display: block; width: 100%; margin-top: .35rem; padding: .75rem; border: 1px solid var(--nwp-line); border-radius: .6rem; background: #fff; }
 .nwp-contact-form label { display: block; }
+.nwp-review-page-grid > *, .nwp-consultation-grid > *, .nwp-hero-grid > *, .nwp-contact-grid > * { min-width: 0; }
+.nwp-multistep-card { min-width: 0; }
+.nwp-stepper li { min-width: 0; padding-inline: .4rem; font-size: .7rem; }
+.nwp-consultation-option[aria-pressed='true'] .nwp-consultation-option__arrow { transform: translateX(3px); }
 @media (max-width: 1100px) {
   .nwp-menu-button { display: grid; }
   .nwp-primary-nav { position: absolute; top: calc(100% + 1px); right: 0; left: 0; display: none; padding: .75rem max(1rem, calc((100% - var(--nwp-shell)) / 2)); border-bottom: 1px solid var(--nwp-line); background: var(--nwp-paper); box-shadow: 0 1rem 2rem rgba(18,47,84,.1); max-height: calc(100dvh - 5rem); overflow-y: auto; }
@@ -39,6 +51,8 @@ body { text-align: start; font-size: 1rem; line-height: 1.65; }
   .nwp-mega-menu::before { display: none; }
 }
 @media (max-width: 600px) {
+  .nwp-review-page-grid, .nwp-hero-grid, .nwp-consultation-grid, .nwp-contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .nwp-form-head { flex-wrap: wrap; }
   .nwp-form-actions [data-form-prev] { margin-right: 0; }
   .nwp-process-timeline li:not(:last-child)::before { left: 1.2rem; }
   .nwp-product-sidebar button { font-size: .55rem; }
